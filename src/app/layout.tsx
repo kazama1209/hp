@@ -2,15 +2,18 @@
 
 import '@mantine/core/styles.css';
 import { MantineProvider } from '@mantine/core';
-import { Notifications } from '@mantine/notifications';
+import '../styles/globals.css';
+import Header from './components/ui/Header';
+import Footer from './components/ui/Footer';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
       <body>
         <MantineProvider defaultColorScheme="light">
-          <Notifications />
+          <Header />
           {children}
+          <Footer />
         </MantineProvider>
       </body>
     </html>

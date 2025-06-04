@@ -1,7 +1,10 @@
-import { FaBeer } from 'react-icons/fa';
+import ParticlesBackground from './components/ui/ParticlesBackground';
 
 export default function Home() {
   return (
-    <FaBeer />
+    <main>
+      <ParticlesBackground />
+      <h1>Hello World</h1>
+    </main>
   );
 }
