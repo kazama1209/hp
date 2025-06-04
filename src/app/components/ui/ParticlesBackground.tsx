@@ -24,8 +24,11 @@ export default function ParticlesBackground() {
         left: 0,
         width: '100%',
         height: '100%',
-        zIndex: -9999,
+        zIndex: -1,
         pointerEvents: 'none',
+        transform: 'translate3d(0, 0, 0)', 
+        WebkitTransform: 'translate3d(0, 0, 0)',
+        willChange: 'transform',
       }}
       init={particlesInit}
       loaded={particlesLoaded}
