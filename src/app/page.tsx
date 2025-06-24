@@ -1,10 +1,19 @@
-import ParticlesBackground from './components/ui/ParticlesBackground';
+import HeroSection from './components/home/HeroSection';
+import CompanySection from './components/home/CompanySection';
+import BusinessSection from './components/home/BusinessSection';
+import NewsSection from './components/home/NewsSection';
+import JobHunting from './components/home/JobHunting';
+import ContactBanner from './components/ui/ContactBanner';
 
 export default function Home() {
   return (
     <main>
-      <ParticlesBackground />
-      <h1>Hello World</h1>
+      <HeroSection />
+      <CompanySection />
+      <BusinessSection />
+      <NewsSection />
+      <JobHunting />
+      <ContactBanner />
     </main>
   );
 }

@@ -37,7 +37,7 @@ export default function ParticlesBackground() {
         background: { color: { value: '#ffffff' } },
         particles: {
           number: {
-            value: 5,
+            value: 2,
             density: { enable: true, area: 800 },
           },
           color: {

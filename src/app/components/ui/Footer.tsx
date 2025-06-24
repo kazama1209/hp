@@ -17,7 +17,7 @@ const navLinks1 = [
 ];
 
 const navLinks2 = [
-  { href: '/news', label: 'News & Topics' },
+  { href: '/news', label: 'News' },
   { href: '/recruit', label: 'Reqruit' },
   { href: '/contact', label: 'Contact' },
 ];
