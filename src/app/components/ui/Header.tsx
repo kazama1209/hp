@@ -16,9 +16,11 @@ import { usePathname } from 'next/navigation';
 import { useState, useEffect } from 'react';
 
 const links = [
-  { href: '/about', label: 'About' },
   { href: '/service', label: 'Service' },
-  { href: '/news', label: 'News' },
+  { href: '/company', label: 'Company' },
+  { href: '/business', label: 'Business' },
+  { href: '/murisapo', label: 'ムリサポ™︎' },
+  { href: '/news', label: 'News & Topics' },
   { href: '/recruit', label: 'Recruit' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -49,7 +51,7 @@ export default function Header() {
       <Container size="lg" px="md">
         <Group justify="space-between" align="center">
           <Link href="/" passHref>
-            <Image src="/images/common/logo.png" alt="Dot.A,Inc. Logo" width={100} height={50} />
+            <Image src="/images/common/logo.png" alt="Dot.A,Inc. Logo" width={60} height={20} />
           </Link>
 
           <Group gap="lg" visibleFrom="md">
