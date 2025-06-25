@@ -3,7 +3,6 @@
 import {
   Box,
   Burger,
-  Container,
   Drawer,
   Group,
   Stack,
@@ -47,36 +46,34 @@ export default function Header() {
   };
 
   return (
-    <Box component="header" bg="transparent" py="md" pos="relative" style={{ zIndex: 50 }}>
-      <Container size="lg" px="md">
-        <Group justify="space-between" align="center">
-          <Link href="/" passHref>
-            <Image src="/images/common/logo.png" alt="Dot.A,Inc. Logo" width={60} height={20} />
-          </Link>
+    <Box component="header" bg="transparent" py="md" px="3rem" pos="relative" style={{ zIndex: 50 }}>
+      <Group justify="space-between" align="center">
+        <Link href="/" passHref>
+          <Image src="/images/common/logo.png" alt="Dot.A,Inc. Logo" width={60} height={20} />
+        </Link>
 
-          <Group gap="lg" visibleFrom="md">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href}>
-                <Text
-                  component="span"
-                  fw={700}
-                  size="lg"
-                  c="black"
-                  className={`relative cursor-pointer no-underline after:absolute after:left-0 after:bottom-[-2px] after:h-[2px] after:bg-black after:transition-all after:duration-300 ${getUnderlineClass(link.href)}`}
-                  onMouseEnter={() => setHoveredHref(link.href)}
-                  onMouseLeave={() => setHoveredHref(null)}
-                >
-                  {link.label}
-                </Text>
-              </Link>
-            ))}
-          </Group>
-
-          <Box hiddenFrom="md">
-            <Burger opened={opened} onClick={toggle} size="md" aria-label="Toggle navigation" />
-          </Box>
+        <Group gap="lg" visibleFrom="md">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href}>
+              <Text
+                component="span"
+                fw={700}
+                size="lg"
+                c="black"
+                className={`relative cursor-pointer no-underline after:absolute after:left-0 after:bottom-[-2px] after:h-[2px] after:bg-black after:transition-all after:duration-300 ${getUnderlineClass(link.href)}`}
+                onMouseEnter={() => setHoveredHref(link.href)}
+                onMouseLeave={() => setHoveredHref(null)}
+              >
+                {link.label}
+              </Text>
+            </Link>
+          ))}
         </Group>
-      </Container>
+
+        <Box hiddenFrom="md">
+          <Burger opened={opened} onClick={toggle} size="md" aria-label="Toggle navigation" />
+        </Box>
+      </Group>
 
       <Drawer
         opened={opened}
