@@ -4,7 +4,7 @@ import { Title, Text, rem } from '@mantine/core';
 import { motion } from 'framer-motion';
 
 const MotionDiv = motion.div;
-const MotionChar = motion.span;
+const MotionSpan = motion.span;
 
 type PageTitleProps = {
   title: string;
@@ -32,7 +32,7 @@ export default function PageTitle({ title, subtitle }: PageTitleProps) {
   return (
     <MotionDiv
       style={{
-        marginBottom: rem(32), // ← Mantine の spacing.xl = 32px 相当
+        marginBottom: rem(32),
         display: 'flex',
         alignItems: 'flex-end',
         gap: '0.5rem',
@@ -44,16 +44,18 @@ export default function PageTitle({ title, subtitle }: PageTitleProps) {
     >
       <Title order={1} size={80} fw={900} style={{ display: 'flex', gap: '0.05em' }}>
         {characters.map((char, index) => (
-          <MotionChar key={index} variants={charVariants}>
+          <MotionSpan key={index} variants={charVariants}>
             {char}
-          </MotionChar>
+          </MotionSpan>
         ))}
       </Title>
 
       {subtitle && (
-        <Text size="sm" c="dimmed" pb={8}>
-          {subtitle}
-        </Text>
+        <MotionSpan variants={charVariants} style={{ paddingBottom: rem(8) }}>
+          <Text size="sm" c="dimmed">
+            {subtitle}
+          </Text>
+        </MotionSpan>
       )}
     </MotionDiv>
   );
