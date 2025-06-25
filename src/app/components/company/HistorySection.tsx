@@ -14,6 +14,12 @@ const MotionDiv = motion.div;
 
 export default function CompanyHistorySection() {
   return (
+    <MotionDiv
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+    >
     <Box component="section" px="md">
       <Title order={2} size="h1" mb="xs">
         History
@@ -149,5 +155,6 @@ export default function CompanyHistorySection() {
         </MotionDiv>
       </Box>
     </Box>
+    </MotionDiv>
   );
 }

@@ -21,7 +21,7 @@ const companyInfo = [
   { label: 'お問い合わせ', value: 'koki.shibasaki@dota.business' },
 ];
 
-export default function CompanyHistorySection() {
+export default function InformationSection() {
   return (
     <MotionDiv
       initial={{ opacity: 0, y: 50 }}

@@ -48,41 +48,48 @@ const itemVariants = {
 
 export default function ClientSection() {
   return (
-    <Box component="section" mt="lg" px="md">
-      <Title order={2} size="h1" mb="xs">
-        Client
-      </Title>
-      <Text c="dimmed" mb="lg">
-        取引先
-      </Text>
+    <MotionDiv
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.6 }}
+      viewport={{ once: true }}
+    >
+      <Box component="section" mt="lg" px="md">
+        <Title order={2} size="h1" mb="xs">
+          Client
+        </Title>
+        <Text c="dimmed" mb="lg">
+          取引先
+        </Text>
 
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true }}
-      >
-        <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="lg" verticalSpacing="xl">
-          {clients.map((client, i) => (
-            <MotionDiv
-              key={i}
-              variants={itemVariants}
-              style={{
-                padding: 16,
-                border: '1px solid #ccc',
-                borderRadius: 8,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                backgroundColor: '#fff',
-                height: 150,
-              }}
-            >
-              <Image src={client.src} alt={client.alt} fit="contain" h={60} />
-            </MotionDiv>
-          ))}
-        </SimpleGrid>
-      </motion.div>
-    </Box>
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <SimpleGrid cols={{ base: 2, sm: 3, md: 4 }} spacing="lg" verticalSpacing="xl">
+            {clients.map((client, i) => (
+              <MotionDiv
+                key={i}
+                variants={itemVariants}
+                style={{
+                  padding: 16,
+                  border: '1px solid #ccc',
+                  borderRadius: 8,
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  backgroundColor: '#fff',
+                  height: 150,
+                }}
+              >
+                <Image src={client.src} alt={client.alt} fit="contain" h={60} />
+              </MotionDiv>
+            ))}
+          </SimpleGrid>
+        </motion.div>
+      </Box>
+    </MotionDiv>
   );
 }
