@@ -102,7 +102,7 @@ const BusinessSection = () => {
               <Title order={3} fz="md" c="gray.6">
                 事業紹介
               </Title>
-              <Text fw="bold" fz={{ base: 24, md: 32 }} lh="1.6">
+              <Text fw="bold" fz={{ base: 24, md: 32 }} lh="1.6" c="red">
                 選ぶ、育つ、そして、つなげる。
               </Text>
               <Text fz={{ base: 14, md: 16 }} lh="1.6">
