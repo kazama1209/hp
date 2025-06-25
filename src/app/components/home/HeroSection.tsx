@@ -1,18 +1,26 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { Box, ActionIcon } from '@mantine/core';
+import { useRef, useState, useEffect } from 'react';
+import { Box, ActionIcon, Slider, Group } from '@mantine/core';
 import { FaVolumeUp, FaVolumeMute } from 'react-icons/fa';
 
 export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isMuted, setIsMuted] = useState(true);
+  const [volume, setVolume] = useState(0); // 初期は muted
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.volume = volume;
+      videoRef.current.muted = volume === 0;
+    }
+  }, [volume]);
 
   const toggleMute = () => {
-    if (videoRef.current) {
-      videoRef.current.muted = !isMuted;
-      setIsMuted(!isMuted);
-    }
+    setVolume((prev) => (prev === 0 ? 0.5 : 0));
+  };
+
+  const handleVolumeChange = (val: number) => {
+    setVolume(val / 100);
   };
 
   return (
@@ -38,23 +46,30 @@ export default function HeroSection() {
         Your browser does not support the video tag.
       </video>
 
-      {/* 音量ボタン */}
-      <ActionIcon
-        onClick={toggleMute}
-        variant="filled"
-        color="gray"
-        radius="xl"
-        size="lg"
-        style={{
-          position: 'absolute',
-          bottom: 24,
-          right: 24,
-          zIndex: 2,
-          opacity: 0.85,
-        }}
-      >
-        {isMuted ? <FaVolumeMute size={18} /> : <FaVolumeUp size={18} />}
-      </ActionIcon>
+      {/* 音量コントロール */}
+      <Box pos="absolute" bottom={24} right={24} style={{ zIndex: 2 }}>
+        <Group gap="xs">
+          <ActionIcon
+            onClick={toggleMute}
+            variant="filled"
+            color="gray"
+            radius="xl"
+            size="lg"
+          >
+            {volume === 0 ? <FaVolumeMute size={18} /> : <FaVolumeUp size={18} />}
+          </ActionIcon>
+
+          <Slider
+            value={volume * 100}
+            onChange={handleVolumeChange}
+            min={0}
+            max={100}
+            w={100}
+            step={1}
+            styles={{ thumb: { display: 'none' } }} // ← スッキリさせるならこの行を追加してもOK
+          />
+        </Group>
+      </Box>
     </Box>
   );
 }
