@@ -47,7 +47,7 @@ export default function ParticlesBackground() {
             type: 'circle',
           },
           size: {
-            value: { min: 30, max: 80 },
+            value: { min: 80, max: 160 },
             animation: {
               enable: true,
               speed: 2,
