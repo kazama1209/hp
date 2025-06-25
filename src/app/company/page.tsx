@@ -1,8 +1,8 @@
 'use client';
 
 import { Container } from '@mantine/core';
-import PageTitle from '../components/ui/PageTitle';
 import ParticlesBackground from '../components/ui/ParticlesBackground';
+import PageTitle from '../components/ui/PageTitle';
 import HistroySection from '../components/company/HistorySection';
 import InformationSection from '../components/company/InformationSection';
 import ClientSection from '../components/company/ClientSections';
