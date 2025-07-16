@@ -8,7 +8,7 @@ const MotionDiv = motion.div;
 
 export default function MainVisualSection() {
   return (
-    <Grid gutter="xl" align="center" px="md" py="xl">
+    <Grid gutter="xl" align="center" px="md" py="lg">
       {/* スマホ：左からスライドイン */}
       <Grid.Col span="content">
         <MotionDiv
