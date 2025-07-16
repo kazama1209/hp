@@ -2,7 +2,7 @@ import HeroSection from './components/home/HeroSection';
 import CompanySection from './components/home/CompanySection';
 import BusinessSection from './components/home/BusinessSection';
 import NewsSection from './components/home/NewsSection';
-import JobHunting from './components/home/JobHunting';
+import JobHuntingSection from './components/home/JobHuntingSection';
 import ContactBanner from './components/ui/ContactBanner';
 
 export default function Home() {
@@ -12,7 +12,7 @@ export default function Home() {
       <CompanySection />
       <BusinessSection />
       <NewsSection />
-      <JobHunting />
+      <JobHuntingSection />
       <ContactBanner />
     </main>
   );
