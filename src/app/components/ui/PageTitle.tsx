@@ -32,7 +32,7 @@ export default function PageTitle({ title, subtitle }: PageTitleProps) {
   return (
     <MotionDiv
       style={{
-        marginBottom: rem(32),
+        marginBottom: rem(8),
         display: 'flex',
         alignItems: 'flex-end',
         gap: '0.5rem',
