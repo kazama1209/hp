@@ -5,6 +5,7 @@ import ParticlesBackground from '../components/ui/ParticlesBackground';
 import PageTitle from '../components/ui/PageTitle';
 import MainVisualSection from '../components/service/MainVisualSection';
 import DetailsSection from "../components/service/DetailsSection";
+import MessageSection from '../components/service/MessageSection';
 
 const images = [
   "/images/service/carousel1.jpg",
@@ -55,6 +56,7 @@ export default function CompanyHistoryTimeline() {
           description="毎日 DM を送るシンプル業務の中で、継続力・マーケセンス・仕組み思考を習得。"
           images={images}
         />
+        <MessageSection />
       </Container>
     </>
   );
