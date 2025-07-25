@@ -13,7 +13,7 @@ import FormSection from '../components/contact/FormSection';
 
 const MotionDiv = motion.div;
 
-export default function ContactForm() {
+export default function ContactPage() {
   return (
     <>
       <ParticlesBackground />

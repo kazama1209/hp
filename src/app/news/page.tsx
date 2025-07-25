@@ -12,7 +12,7 @@ import PostsSection from '../components/news/PostsSection';
 
 const MotionDiv = motion.div;
 
-export default function ContactForm() {
+export default function NewsPage() {
   return (
     <>
       <ParticlesBackground />

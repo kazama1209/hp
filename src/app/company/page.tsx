@@ -8,7 +8,7 @@ import InformationSection from '../components/company/InformationSection';
 import ClientSection from '../components/company/ClientSections';
 import AddressSection from '../components/company/AddressSection';
 
-export default function CompanyHistoryTimeline() {
+export default function CompanyPage() {
   return (
     <>
       <ParticlesBackground />

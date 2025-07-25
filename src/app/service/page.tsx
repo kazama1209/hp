@@ -13,7 +13,7 @@ const images = [
   "/images/service/carousel3.jpg",
 ];
 
-export default function CompanyHistoryTimeline() {
+export default function ServicePage() {
   return (
     <>
       <ParticlesBackground />
