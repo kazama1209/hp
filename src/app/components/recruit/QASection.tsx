@@ -1,6 +1,6 @@
 'use client';
 
-import { Accordion, Box, Container, Group, Title } from '@mantine/core';
+import { Accordion, Box, Card, Container, Group, Stack, Title } from '@mantine/core';
 import { FaQuestionCircle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
@@ -39,19 +39,27 @@ export default function QASection() {
     >
       <Box component="section" py="xl" px="md">
         <Container size="md">
-          <Group justify="center" gap="xs" mb="xl">
-            <FaQuestionCircle size={28} />
-            <Title order={2} size="h1">よくある質問（FAQ）</Title>
-          </Group>
+          <Card padding="xl" radius="md" withBorder shadow="sm">
+            <Stack gap="lg">
+              <Group justify="center" gap="xs">
+                <FaQuestionCircle size={28} />
+                <Title order={2} size="h1">よくある質問（FAQ）</Title>
+              </Group>
 
-          <Accordion transitionDuration={200} chevronPosition="right" variant="contained">
-            {qaList.map((qa, index) => (
-              <Accordion.Item value={`qa-${index}`} key={index}>
-                <Accordion.Control>{qa.question}</Accordion.Control>
-                <Accordion.Panel>{qa.answer}</Accordion.Panel>
-              </Accordion.Item>
-            ))}
-          </Accordion>
+              <Accordion
+                transitionDuration={200}
+                chevronPosition="right"
+                variant="contained"
+              >
+                {qaList.map((qa, index) => (
+                  <Accordion.Item value={`qa-${index}`} key={index}>
+                    <Accordion.Control>{qa.question}</Accordion.Control>
+                    <Accordion.Panel>{qa.answer}</Accordion.Panel>
+                  </Accordion.Item>
+                ))}
+              </Accordion>
+            </Stack>
+          </Card>
         </Container>
       </Box>
     </MotionDiv>

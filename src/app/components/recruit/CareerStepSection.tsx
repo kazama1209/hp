@@ -52,13 +52,12 @@ export default function Careercareerection() {
       viewport={{ once: true, amount: 0.2 }}
     >
       <Box component="section" py="xl" px="md">
-        <Group justify="center" gap="xs" mb="xl">
-          <FaChartPie size={28} />
-          <Title order={2} size="h1">キャリアステップ図解：育成の見える化</Title>
-        </Group>
-
         <Container size="md">
           <Card shadow="sm" padding="lg" radius="md" withBorder mx="auto">
+            <Group justify="center" gap="xs" mb="xl">
+              <FaChartPie size={28} />
+              <Title order={2} size="h1">キャリアステップ図解：育成の見える化</Title>
+            </Group>
             <Stack align="center" gap="lg">
               {careerSteps.map((careerStep, index) => (
                 <Stack key={index} align="center" gap="xs">
