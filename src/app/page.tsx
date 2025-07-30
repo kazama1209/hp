@@ -7,8 +7,11 @@ import ContactBanner from './components/ui/ContactBanner';
 import { fetchPosts } from '@/app/apis/post';
 import { Post } from '@/app/shared/types/post';
 
+const page = 1
+const POSTS_PER_PAGE = 3;
+
 export default async function Home() {
-  const response = await fetchPosts(3);
+  const response = await fetchPosts(page, POSTS_PER_PAGE);
   const posts = response.contents as Post[];
   console.log('Fetched posts:', posts);
 
