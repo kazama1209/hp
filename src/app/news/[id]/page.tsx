@@ -9,6 +9,7 @@ import {
 } from '@mantine/core';
 import { fetchPost } from '@/app/apis/post';
 import ParticlesBackground from '@/app/components/ui/ParticlesBackground';
+import BackLink from '@/app/components/ui/BackLink';
 
 export const dynamic = 'force-dynamic';
 
@@ -44,6 +45,9 @@ export default async function PostPage({ params }: PostPageProps) {
           <TypographyStylesProvider>
             <Box dangerouslySetInnerHTML={{ __html: post.content }} />
           </TypographyStylesProvider>
+          <Box mt="3rem" ta="center">
+            <BackLink label="一覧に戻る" />
+          </Box>
         </Card>
       </Box>
     </>
