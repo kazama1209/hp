@@ -3,55 +3,33 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
-  useMantineTheme,
   Box,
   Grid,
   Stack,
   Text,
   Title,
   Card,
+  useMantineTheme,
 } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { IoIosArrowForward } from 'react-icons/io';
 import { Carousel } from '@mantine/carousel';
 import { motion } from 'framer-motion';
 import '@mantine/carousel/styles.css';
+import { Post } from '@/app/shared/types/post';
 
 const MotionDiv = motion.div;
 
-const posts = [
-  {
-    id: 1,
-    title: '事業拡大に伴い、東京オフィスを移転',
-    date: '2025.01.08',
-    image: '/images/home/post1.jpg',
-  },
-  {
-    id: 2,
-    title: '事務所移転・代表番号変更のお知らせ',
-    date: '2024.12.05',
-    image: '/images/home/post2.jpg',
-  },
-  {
-    id: 3,
-    title: '新卒人材紹介イベント新規ご契約キャンペーン実施！新しい契約プランの詳細も公開',
-    date: '2024.07.02',
-    image: '/images/home/post3.jpg',
-  },
-];
+type NewsSectionProps = {
+  posts: Post[];
+};
 
-const NewsSection = () => {
+const NewsSection = ({ posts }: NewsSectionProps) => {
   const theme = useMantineTheme();
   const isDesktop = useMediaQuery(`(min-width: ${theme.breakpoints.md})`);
 
   return (
-    <Box
-      component="section"
-      p="4rem"
-      pos="relative"
-      bg="gray.0"
-      style={{ overflow: 'hidden' }}
-    >
+    <Box component="section" p="4rem" pos="relative" bg="gray.0" style={{ overflow: 'hidden' }}>
       {/* 背景テキスト */}
       {isDesktop && (
         <MotionDiv
@@ -107,6 +85,8 @@ const NewsSection = () => {
               transition={{ duration: 0.4, delay: index * 0.1 }}
             >
               <Card
+                component="a"
+                href={`/news/${post.id}`}
                 withBorder
                 shadow="sm"
                 radius="md"
@@ -118,7 +98,7 @@ const NewsSection = () => {
                 <Card.Section>
                   <Box pos="relative" h={250}>
                     <Image
-                      src={post.image}
+                      src={post.thumbnailImage.url}
                       alt={post.title}
                       fill
                       className="object-cover"
@@ -130,7 +110,7 @@ const NewsSection = () => {
                     {post.title}
                   </Title>
                   <Text fz="xs" c="gray.6">
-                    {post.date}
+                    {new Date(post.publishedAt).toLocaleDateString('ja-JP')}
                   </Text>
                 </Stack>
               </Card>
@@ -150,11 +130,19 @@ const NewsSection = () => {
           <Carousel withIndicators slideSize="100%" height={400} slideGap="md">
             {posts.map((post) => (
               <Carousel.Slide key={post.id}>
-                <Card withBorder shadow="sm" radius="md" p={0} h="100%">
+                <Card
+                  component="a"
+                  href={`/news/${post.id}`}
+                  withBorder
+                  shadow="sm"
+                  radius="md"
+                  p={0}
+                  h="100%"
+                >
                   <Card.Section>
                     <Box pos="relative" h={250}>
                       <Image
-                        src={post.image}
+                        src={post.thumbnailImage.url}
                         alt={post.title}
                         fill
                         className="object-cover"
@@ -166,7 +154,7 @@ const NewsSection = () => {
                       {post.title}
                     </Title>
                     <Text fz="xs" c="gray.6">
-                      {post.date}
+                      {new Date(post.publishedAt).toLocaleDateString('ja-JP')}
                     </Text>
                   </Stack>
                 </Card>

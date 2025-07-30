@@ -4,14 +4,20 @@ import BusinessSection from './components/home/BusinessSection';
 import NewsSection from './components/home/NewsSection';
 import JobHuntingSection from './components/home/JobHuntingSection';
 import ContactBanner from './components/ui/ContactBanner';
+import { fetchPosts } from '@/app/apis/post';
+import { Post } from '@/app/shared/types/post';
 
-export default function Home() {
+export default async function Home() {
+  const response = await fetchPosts(3);
+  const posts = response.contents as Post[];
+  console.log('Fetched posts:', posts);
+
   return (
     <main>
       <HeroSection />
       <CompanySection />
       <BusinessSection />
-      <NewsSection />
+      <NewsSection posts={posts} />
       <JobHuntingSection />
       <ContactBanner />
     </main>

@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { useSearchParams, useRouter } from 'next/navigation';
 import {
   Container,
   Stack,
@@ -9,10 +11,37 @@ import { motion } from 'framer-motion';
 import ParticlesBackground from '../components/ui/ParticlesBackground';
 import PageTitle from '../components/ui/PageTitle';
 import PostsSection from '../components/news/PostsSection';
+import { fetchPosts } from '@/app/apis/post';
+import { Post } from '@/app/shared/types/post';
 
 const MotionDiv = motion.div;
+const POSTS_PER_PAGE = 6;
 
 export default function NewsPage() {
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const page = Number(searchParams.get('page')) || 1;
+
+  const [posts, setPosts] = useState<Post[]>([]);
+  const [totalCount, setTotalCount] = useState(0);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadPosts = async () => {
+      setLoading(true);
+      const data = await fetchPosts(page, POSTS_PER_PAGE);
+      setPosts(data.contents);
+      setTotalCount(data.totalCount);
+      setLoading(false);
+    };
+
+    loadPosts();
+  }, [page]);
+
+  const handlePageChange = (newPage: number) => {
+    router.push(`?page=${newPage}`);
+  };
+
   return (
     <>
       <ParticlesBackground />
@@ -31,7 +60,13 @@ export default function NewsPage() {
           </MotionDiv>
         </Stack>
       </Container>
-      <PostsSection />
+      <PostsSection
+        loading={loading}
+        posts={posts}
+        totalCount={totalCount}
+        page={page}
+        onPageChange={handlePageChange}
+      />
     </>
   );
 }
