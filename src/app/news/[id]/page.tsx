@@ -1,4 +1,3 @@
-// app/news/[id]/page.tsx
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import {
@@ -8,19 +7,16 @@ import {
   TypographyStylesProvider,
   Card,
 } from '@mantine/core';
-import { fetchPost, fetchPosts } from '@/app/apis/post';
+import { fetchPost } from '@/app/apis/post';
 import ParticlesBackground from '@/app/components/ui/ParticlesBackground';
 
+export const dynamic = 'force-dynamic';
 
-export async function generateStaticParams() {
-  const data = await fetchPosts(1, 100);
-  return data.contents.map((post) => ({
-    id: post.id,
-  }));
-}
+type PostPageProps = {
+  params: { id: string };
+};
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export default async function PostPage({ params }: any) {
+export default async function PostPage({ params }: PostPageProps) {
   const post = await fetchPost(params.id);
 
   if (!post) {
