@@ -1,3 +1,4 @@
+// app/news/[id]/page.tsx
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import {
@@ -10,18 +11,16 @@ import {
 import { fetchPost, fetchPosts } from '@/app/apis/post';
 import ParticlesBackground from '@/app/components/ui/ParticlesBackground';
 
-type PostPageProps = {
-  params: {
-    id: string;
-  };
-};
 
-export async function generateStaticParams(): Promise<{ id: string }[]> {
+export async function generateStaticParams() {
   const data = await fetchPosts(1, 100);
-  return data.contents.map((post) => ({ id: post.id }));
+  return data.contents.map((post) => ({
+    id: post.id,
+  }));
 }
 
-export default async function PostPage({ params }: PostPageProps) {
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export default async function PostPage({ params }: any) {
   const post = await fetchPost(params.id);
 
   if (!post) {
