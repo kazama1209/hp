@@ -12,11 +12,7 @@ import ParticlesBackground from '@/app/components/ui/ParticlesBackground';
 
 export const dynamic = 'force-dynamic';
 
-type PostPageProps = {
-  params: { id: string };
-};
-
-export default async function PostPage({ params }: PostPageProps) {
+export default async function PostPage({ params }: { params: { id: string } }) {
   const post = await fetchPost(params.id);
 
   if (!post) {
