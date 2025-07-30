@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useEffect, useState } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import {
@@ -17,7 +18,7 @@ import { Post } from '@/app/shared/types/post';
 const MotionDiv = motion.div;
 const POSTS_PER_PAGE = 6;
 
-export default function NewsPage() {
+function NewsPageClient() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const page = Number(searchParams.get('page')) || 1;
@@ -48,7 +49,6 @@ export default function NewsPage() {
       <Container pos="relative" size="sm" py="xl">
         <Stack gap="xs" align="center">
           <PageTitle title="News" subtitle="ニュース" />
-
           <MotionDiv
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -68,5 +68,13 @@ export default function NewsPage() {
         onPageChange={handlePageChange}
       />
     </>
+  );
+}
+
+export default function NewsPage() {
+  return (
+    <Suspense fallback={<div>Loading...</div>}>
+      <NewsPageClient />
+    </Suspense>
   );
 }
