@@ -7,7 +7,7 @@ import {
   TypographyStylesProvider,
   Card,
 } from '@mantine/core';
-import { fetchPost } from '@/app/apis/post';
+import { fetchPost, fetchPosts } from '@/app/apis/post';
 import ParticlesBackground from '@/app/components/ui/ParticlesBackground';
 
 type PostPageProps = {
@@ -15,6 +15,11 @@ type PostPageProps = {
     id: string;
   };
 };
+
+export async function generateStaticParams(): Promise<{ id: string }[]> {
+  const data = await fetchPosts(1, 100);
+  return data.contents.map((post) => ({ id: post.id }));
+}
 
 export default async function PostPage({ params }: PostPageProps) {
   const post = await fetchPost(params.id);
