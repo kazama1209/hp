@@ -10,11 +10,7 @@ import {
 import { fetchPost } from '@/app/apis/post';
 import ParticlesBackground from '@/app/components/ui/ParticlesBackground';
 
-type PageProps = {
-  params: { id: string };
-};
-
-export default async function PostDetailPage({ params }: PageProps) {
+export default async function PostPage({ params }: { params: { id: string } }) {
   const post = await fetchPost(params.id);
 
   if (!post) {
