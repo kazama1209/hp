@@ -16,16 +16,16 @@ export default function IntroductionSection() {
       <Box component="section" mt="lg" px="md">
         <Stack gap="sm">
           <Title order={2} size="h1">
-            01｜Introduction: 仕組みで挑戦を循環させる
+            01｜Introduction：仕組みで挑戦を循環させる
           </Title>
           <Text size="lg" fw={700}>
             挑戦は、点では終わらせない。
           </Text>
-          <Text c="gray.7">
+          <Text c="gray.7" mt="sm">
             Dot.Aが築いてきたのは、<br />
             ”自立した若者が、自立した若者を支援する”経済圏
           </Text>
-          <Text c="gray.7">
+          <Text c="gray.7" mt="sm">
             起業・教育・営業・就活・組織支援ー<br />
             ６つの事業を軸に、挑戦の循環構造を仕組み化しています。
           </Text>
