@@ -50,7 +50,7 @@ const memberVoices = [
   },
 ];
 
-export default function MemberVoicesSwiper() {
+export default function MemberVoicesSection() {
   return (
     <MotionDiv
       initial={{ opacity: 0, y: 50 }}
