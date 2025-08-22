@@ -31,7 +31,7 @@ export default function ContactBanner() {
         transition={{ duration: 1.0, ease: 'easeOut' }}
       >
         <MotionDiv className="w-full h-full" whileHover={{ scale: 1.1 }} transition={{ duration: 0.5, ease: 'easeOut' }}>
-          <Image src="/images/home/contact.jpg" alt="Contact Background" fill style={{ objectFit: 'cover' }} quality={100} />
+          <Image src="/images/common/contact.jpg" alt="Contact Background" fill style={{ objectFit: 'cover' }} quality={100} />
         </MotionDiv>
       </MotionDiv>
 
@@ -44,7 +44,6 @@ export default function ContactBanner() {
       >
         <Paper
           withBorder
-          shadow="xl"
           radius="lg"
           p={{ base: 'md', md: 'xl' }}
           style={{
