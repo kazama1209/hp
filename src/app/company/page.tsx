@@ -7,6 +7,7 @@ import HistroySection from '../components/company/HistorySection';
 import InformationSection from '../components/company/InformationSection';
 import ClientSection from '../components/company/ClientSections';
 import AddressSection from '../components/company/AddressSection';
+import ContactBanner from '../components/ui/ContactBanner';
 
 export default function CompanyPage() {
   return (
@@ -19,6 +20,7 @@ export default function CompanyPage() {
         <ClientSection />
         <AddressSection />
       </Container>
+      <ContactBanner />
     </>
   );
 }

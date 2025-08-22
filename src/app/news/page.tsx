@@ -11,6 +11,7 @@ import {
 import { motion } from 'framer-motion';
 import ParticlesBackground from '../components/ui/ParticlesBackground';
 import PageTitle from '../components/ui/PageTitle';
+import ContactBanner from '../components/ui/ContactBanner';
 import PostsSection from '../components/news/PostsSection';
 import { fetchPosts } from '@/app/apis/post';
 import { Post } from '@/app/shared/types/post';
@@ -67,6 +68,7 @@ function NewsPageClient() {
         page={page}
         onPageChange={handlePageChange}
       />
+      <ContactBanner />
     </>
   );
 }

@@ -6,6 +6,7 @@ import PageTitle from '../components/ui/PageTitle';
 import MainVisualSection from '../components/service/MainVisualSection';
 import DetailsSection from "../components/service/DetailsSection";
 import MessageSection from '../components/service/MessageSection';
+import ContactBanner from '../components/ui/ContactBanner';
 
 const images = [
   "/images/service/carousel1.jpg",
@@ -58,6 +59,7 @@ export default function ServicePage() {
         />
         <MessageSection />
       </Container>
+      <ContactBanner />
     </>
   );
 }

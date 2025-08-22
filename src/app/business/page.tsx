@@ -10,6 +10,7 @@ import FlowSection from '../components/business/FlowSection';
 import MembersSection from '../components/business/MembersSection';
 import FactsSection from '../components/business/FactsSection';
 import LastMessageSection from '../components/business/LastMessageSection';
+import ContactBanner from '../components/ui/ContactBanner';
 
 export default function BusinessPage() {
   return (
@@ -25,6 +26,7 @@ export default function BusinessPage() {
         <FactsSection />
         <LastMessageSection />
       </Container>
+      <ContactBanner />
     </>
   );
 }

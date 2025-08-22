@@ -10,6 +10,7 @@ import {
 import { fetchPost } from '@/app/apis/post';
 import ParticlesBackground from '@/app/components/ui/ParticlesBackground';
 import BackLink from '@/app/components/ui/BackLink';
+import ContactBanner from '../../components/ui/ContactBanner';
 
 export const dynamic = 'force-dynamic';
 
@@ -50,6 +51,7 @@ export default async function PostPage({ params }: PostPageProps) {
           </Box>
         </Card>
       </Box>
+      <ContactBanner />
     </>
   );
 }
