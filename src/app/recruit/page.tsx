@@ -9,7 +9,6 @@ import CareerSection from '../components/recruit/CareerSection';
 import MemberVoicesSection from '../components/recruit/MemberVoicesSection';
 import CareerStepSection from '../components/recruit/CareerStepSection';
 import QASection from '../components/recruit/QASection';
-import LastMessageSection from '../components/recruit/LastMessageSection';
 import ContactBanner from '../components/ui/ContactBanner';
 
 export default function BusinessPage() {
@@ -24,7 +23,6 @@ export default function BusinessPage() {
         <MemberVoicesSection />
         <CareerStepSection />
         <QASection />
-        <LastMessageSection />
       </Container>
       <ContactBanner />
     </>
