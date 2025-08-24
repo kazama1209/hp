@@ -1,6 +1,6 @@
 'use client';
 
-import { Grid, Card, Text, Title, rem } from '@mantine/core';
+import { Grid, Stack, Text, Title } from '@mantine/core';
 import SmartphoneVideo from '../ui/SmartphoneVideo';
 import { motion } from 'framer-motion';
 
@@ -29,20 +29,15 @@ export default function MainVisualSection() {
           transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          <Card
-            shadow="md"
-            padding={72}
-            radius="md"
-            withBorder
-            style={{ minWidth: rem(300) }}
-          >
-            <Title order={2} size={64} mb="sm">
+          <Stack p="xl" gap="xs" align="center">
+            <Title order={2} size={72} mb="sm">
               “働く”を、自分で決められるように。
             </Title>
             <Text size="lg" c="dimmed">
-              Dot.Aは、就活・副業・起業まで、あなたの“WANT”に沿ったキャリアの選び方をひとつずつ支援しています。
+              Dot.Aは、就活・副業・起業まで、あなたの“WANT”に沿ったキャリアの<br />
+              選び方をひとつずつ支援しています。
             </Text>
-          </Card>
+          </Stack>
         </MotionDiv>
       </Grid.Col>
     </Grid>
