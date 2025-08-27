@@ -27,7 +27,7 @@ const STEPS: Step[] = [
 
 const HIGHLIGHT = new Set<number>([3, 7, 14]);
 
-const ROWS = [4, 3, 4, 3] as const; // 合計 14
+const ROWS = [4, 4, 3, 3] as const;
 const DOT_R = 14;
 const NUMBER_OFFSET = 14;
 
