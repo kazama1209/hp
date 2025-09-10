@@ -31,7 +31,11 @@ export default function DetailsSection({
       >
         {/* 左側テキスト */}
         <div className="md:col-span-4 self-start text-center md:text-left">
-          <Title order={2} size="h1" mb="xs">
+          <Title
+            order={2}
+            className="text-[24px] sm:text-[36px]"
+            mb="xs"
+          >
             {number}. {title}
           </Title>
           <Text c="dimmed">

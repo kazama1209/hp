@@ -1,4 +1,4 @@
-'use_strict';
+'use client';
 
 import { Box, Title, Text, Stack } from '@mantine/core';
 import { motion } from 'framer-motion';
@@ -15,7 +15,10 @@ export default function IntroductionSection() {
     >
       <Box component="section" mt="lg" px="md">
         <Stack gap="sm">
-          <Title order={2} size="h1">
+          <Title
+            order={2}
+            className="text-[24px] sm:text-[36px]"
+          >
             01｜Introduction：仕組みで挑戦を循環させる
           </Title>
           <Text size="lg" fw={700}>

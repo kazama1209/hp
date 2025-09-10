@@ -43,7 +43,11 @@ export default function DomainsSection() {
       viewport={{ once: true, amount: 0.2 }}
     >
       <Box component="section" mt="3rem" px="md">
-        <Title order={2} size="h1" mb="lg">
+        <Title
+          order={2}
+          className="text-[24px] sm:text-[36px]"
+          mb="lg"
+        >
           02｜Dot.Aを支える6本の事業領域
         </Title>
         <MotionDiv variants={containerVariants} initial="hidden" whileInView="visible" viewport={{ once: true }}>

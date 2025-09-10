@@ -92,7 +92,7 @@ export default function FactsSection() {
       viewport={{ once: true, amount: 0.2 }}
     >
       <Box component="section" mt="3rem" px="md">
-        <Title order={2} size="h1" mb="md">
+        <Title order={2} size="h1" mb="md" className="text-[24px] sm:text-[36px]">
           05｜数字で見るDot.A経済圏：信頼のファクトベース
         </Title>
         <Text size="lg" fw={700} mb="lg">

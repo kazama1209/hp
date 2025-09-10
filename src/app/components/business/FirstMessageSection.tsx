@@ -1,4 +1,4 @@
-'use_strict';
+'use client';
 
 import { Box, Title } from '@mantine/core';
 import { motion } from 'framer-motion';
@@ -14,7 +14,13 @@ export default function FirstMessageSection() {
       viewport={{ once: true, amount: 0.2 }}
     >
       <Box component="section" mt="lg" px="md">
-        <Title size={36} c="dimmed">6本柱×循環型経済圏×実績ファクトの構造的信頼</Title>
+        <Title
+          order={2}
+          c="dimmed"
+          className="text-[24px] sm:text-[36px]"
+        >
+          6本柱×循環型経済圏×実績ファクトの構造的信頼
+        </Title>
       </Box>
     </MotionDiv>
   );

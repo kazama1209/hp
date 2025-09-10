@@ -92,7 +92,7 @@ const MembersSection = () => {
       viewport={{ once: true, amount: 0.2 }}
     >
       <Box ref={ref} pos="relative" component="section" mt="3rem" px="md">
-        <Title order={2} size="h1" mb="md">
+        <Title order={2} size="h1" mb="md" className="text-[24px] sm:text-[36px]">
           04｜循環の証明：起業者たち
         </Title>
         <Text size="lg" fw={700} mb="xl">
