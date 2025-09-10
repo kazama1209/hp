@@ -31,7 +31,7 @@ export default function PostsSection({ loading, posts, totalCount, page, onPageC
     <Box
       component="section"
       pos="relative"
-      px="7rem"
+      px={{ base: 'xl', sm: '4rem', md: '7rem' }}
       pb="3rem"
       ta="center"
       style={{ minHeight: '65vh' }}
@@ -48,7 +48,10 @@ export default function PostsSection({ loading, posts, totalCount, page, onPageC
         <>
           <Grid gutter="xl" mb="lg">
             {posts.map((post, index) => (
-              <Grid.Col span={4} key={post.id}>
+              <Grid.Col 
+                key={post.id} 
+                span={{ base: 12, sm: 6, md: 4 }}
+              >
                 <MotionDiv
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
