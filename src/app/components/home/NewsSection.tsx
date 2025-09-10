@@ -149,7 +149,7 @@ const NewsSection = ({ posts }: NewsSectionProps) => {
                     </Box>
                   </Card.Section>
                   <Stack justify="space-between" h="100%" p="md">
-                    <Title order={4} fz="md" fw={600} lineClamp={2}>
+                    <Title order={4} fz="md" fw={600} lineClamp={1}>
                       {post.title}
                     </Title>
                     <Text fz="xs" c="gray.6">
