@@ -1,6 +1,7 @@
 'use client';
 
 import { Title, Text, rem } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import { motion } from 'framer-motion';
 
 const MotionDiv = motion.div;
@@ -12,15 +13,15 @@ type PageTitleProps = {
 };
 
 export default function PageTitle({ title, subtitle }: PageTitleProps) {
+  const isMobile = useMediaQuery('(max-width: 767px)');
+
   const characters = title.split('');
 
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
+      transition: { staggerChildren: 0.1 },
     },
   };
 
@@ -34,6 +35,7 @@ export default function PageTitle({ title, subtitle }: PageTitleProps) {
       style={{
         marginBottom: rem(8),
         display: 'flex',
+        justifyContent: isMobile ? 'center' : 'flex-start',
         alignItems: 'flex-end',
         gap: '0.5rem',
       }}
