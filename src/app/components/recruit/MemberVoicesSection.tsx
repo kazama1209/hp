@@ -71,7 +71,7 @@ export default function MemberVoicesSection() {
           centeredSlides={true}
           slidesPerView="auto"
           autoplay={{
-            delay: 2000,
+            delay: 3000,
             disableOnInteraction: false,
           }}
           coverflowEffect={{
@@ -89,7 +89,7 @@ export default function MemberVoicesSection() {
               key={index}
               style={{
                 width: '300px',
-                padding: '1rem',
+                padding: '0.5rem',
                 background: '#1a1b1e',
                 borderRadius: '12px',
                 boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
