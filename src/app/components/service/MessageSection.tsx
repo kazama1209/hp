@@ -12,8 +12,12 @@ export default function MessageSection() {
         transition={{ duration: 0.6 }}
         viewport={{ once: true }}
       >
-        <Card shadow="md" padding={72} radius="md" withBorder>
-          <Title order={2} size={48} mb="sm">
+        <Card shadow="md" padding={32} radius="md" withBorder>
+          <Title
+            order={2}
+            className="text-[28px] sm:text-[36px] md:text-[48px] font-bold"
+            mb="sm"
+          >
             Dot.Aの支援は、あなたを管理しない。
           </Title>
           <Text c="dimmed">
