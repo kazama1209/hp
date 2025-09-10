@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Box, Title, Text } from '@mantine/core';
+import { Box, Title, Text, Timeline } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks'; 
 import { motion } from 'framer-motion';
 
 const MotionDiv = motion.div;
@@ -37,6 +38,7 @@ const DOT_FILL_HIGHLIGHT = '#15346B';
 const TITLE_COLOR = '#0B162B';
 
 export default function HistorySection() {
+  const isMobile = useMediaQuery('(max-width: 768px)');
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(1200);
 
@@ -122,103 +124,133 @@ export default function HistorySection() {
         <Title order={2} size="h1" mb={2}>History</Title>
         <Text c="dimmed" mb={8}>沿革</Text>
 
-        <Box pos="relative" style={{ height, marginTop: 4 }}>
-          <svg width="100%" height={height} style={{ display: 'block' }}>
-            <path d={pathD} fill="none" stroke={LINE_COLOR} strokeWidth={6} strokeLinecap="round" />
-
-            {nodePoints.map((p, i) => {
-              const stage = i + 1;
-              const isHL = HIGHLIGHT.has(stage);
-              const fill = isHL ? DOT_FILL_HIGHLIGHT : '#fff';
-              const numberY = Math.max(p.y - (DOT_R + NUMBER_OFFSET));
-
+        {isMobile ? (
+          <Timeline active={STEPS.length} lineWidth={2}>
+            {STEPS.map((step, i) => {
+              const isHighLight = HIGHLIGHT.has(i + 1);
               return (
-                <g key={i}>
-                  <circle cx={p.x} cy={p.y} r={DOT_R} fill={fill} stroke={DOT_STROKE} strokeWidth={4} />
-                  <text
-                    x={p.x}
-                    y={numberY}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                    alignmentBaseline="middle"
-                    fontSize={12}
-                    fontWeight={700}
-                    fill={DOT_STROKE}
-                  >
-                    {stage}
-                  </text>
-                </g>
-              );
-            })}
-          </svg>
-
-          <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
-            {nodePoints.map((p, i) => {
-              const r1 = stepsRow1.length;
-              const r2 = stepsRow2.length;
-              const r3 = stepsRow3.length;
-              let step: Step;
-              let rowIdx = 0;
-
-              if (i < r1) {
-                step = stepsRow1[i];
-                rowIdx = 0;
-              } else if (i < r1 + r2) {
-                step = stepsRow2[i - r1];
-                rowIdx = 1;
-              } else if (i < r1 + r2 + r3) {
-                step = stepsRow3[i - r1 - r2];
-                rowIdx = 2;
-              } else {
-                step = stepsRow4[i - r1 - r2 - r3];
-                rowIdx = 3;
-              }
-
-              const isHL = HIGHLIGHT.has(i + 1);
-              const jitterY = JITTER[rowIdx % JITTER.length];
-
-              return (
-                <div
+                <Timeline.Item
                   key={i}
-                  style={{
-                    position: 'absolute',
-                    left: clampX(p.x),
-                    top: p.y + LABEL_OFFSET + jitterY,
-                    width: LABEL_W,
-                    transform: 'translateX(-50%)',
-                    color: TITLE_COLOR,
-                    overflow: 'hidden',
-                    pointerEvents: 'none',
-                  }}
+                  bullet={
+                    <div
+                      style={{
+                        width: 16,
+                        height: 16,
+                        borderRadius: "50%",
+                        backgroundColor: isHighLight ? "#15346B" : "#fff"
+                      }}
+                    />
+                  }
                 >
-                  <Text
-                    fw={900}
-                    size="lg"
-                    ta="center"
-                    style={{ marginBottom: 4, color: isHL ? DOT_STROKE : TITLE_COLOR }}
-                  >
+                  <Text fw={900} size="sm" c={isHighLight ? "#15346B" : undefined}>
                     {step.title}
                   </Text>
-                  <Text
-                    size="xs"
-                    c="dimmed"
-                    ta="center"
-                    style={{
-                      lineHeight: 1.6,
-                      whiteSpace: 'normal',
-                      wordBreak: 'break-word',
-                      overflowWrap: 'anywhere',
-                      maxWidth: 200,
-                    }}
-                  >
+                  <Text size="sm" c="dimmed">
                     {step.description}
                   </Text>
-                </div>
+                </Timeline.Item>
               );
             })}
-          </div>
+          </Timeline>
+        ) : (
+            <Box pos="relative" style={{ height, marginTop: 4 }}>
+              <svg width="100%" height={height} style={{ display: 'block' }}>
+                <path d={pathD} fill="none" stroke={LINE_COLOR} strokeWidth={6} strokeLinecap="round" />
+
+                {nodePoints.map((p, i) => {
+                  const stage = i + 1;
+                  const isHighLight = HIGHLIGHT.has(stage);
+                  const fill = isHighLight ? DOT_FILL_HIGHLIGHT : '#fff';
+                  const numberY = Math.max(p.y - (DOT_R + NUMBER_OFFSET));
+
+                  return (
+                    <g key={i}>
+                      <circle cx={p.x} cy={p.y} r={DOT_R} fill={fill} stroke={DOT_STROKE} strokeWidth={4} />
+                      <text
+                        x={p.x}
+                        y={numberY}
+                        textAnchor="middle"
+                        dominantBaseline="central"
+                        alignmentBaseline="middle"
+                        fontSize={12}
+                        fontWeight={700}
+                        fill={DOT_STROKE}
+                      >
+                        {stage}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+
+              <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+                {nodePoints.map((p, i) => {
+                  const r1 = stepsRow1.length;
+                  const r2 = stepsRow2.length;
+                  const r3 = stepsRow3.length;
+                  let step: Step;
+                  let rowIdx = 0;
+
+                  if (i < r1) {
+                    step = stepsRow1[i];
+                    rowIdx = 0;
+                  } else if (i < r1 + r2) {
+                    step = stepsRow2[i - r1];
+                    rowIdx = 1;
+                  } else if (i < r1 + r2 + r3) {
+                    step = stepsRow3[i - r1 - r2];
+                    rowIdx = 2;
+                  } else {
+                    step = stepsRow4[i - r1 - r2 - r3];
+                    rowIdx = 3;
+                  }
+
+                  const isHighLight = HIGHLIGHT.has(i + 1);
+                  const jitterY = JITTER[rowIdx % JITTER.length];
+
+                  return (
+                    <div
+                      key={i}
+                      style={{
+                        position: 'absolute',
+                        left: clampX(p.x),
+                        top: p.y + LABEL_OFFSET + jitterY,
+                        width: LABEL_W,
+                        transform: 'translateX(-50%)',
+                        color: TITLE_COLOR,
+                        overflow: 'hidden',
+                        pointerEvents: 'none',
+                      }}
+                    >
+                      <Text
+                        fw={900}
+                        size="lg"
+                        ta="center"
+                        style={{ marginBottom: 4, color: isHighLight ? DOT_STROKE : TITLE_COLOR }}
+                      >
+                        {step.title}
+                      </Text>
+                      <Text
+                        size="xs"
+                        c="dimmed"
+                        ta="center"
+                        style={{
+                          lineHeight: 1.6,
+                          whiteSpace: 'normal',
+                          wordBreak: 'break-word',
+                          overflowWrap: 'anywhere',
+                          maxWidth: 200,
+                        }}
+                      >
+                        {step.description}
+                      </Text>
+                    </div>
+                  );
+                })}
+              </div>
+            </Box>
+          )}
         </Box>
-      </Box>
     </MotionDiv>
   );
 }
