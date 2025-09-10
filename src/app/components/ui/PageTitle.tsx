@@ -37,12 +37,18 @@ export default function PageTitle({ title, subtitle }: PageTitleProps) {
         alignItems: 'flex-end',
         gap: '0.5rem',
       }}
+      className="flex-nowrap justify-center"
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.2 }}
     >
-      <Title order={1} size={80} fw={900} style={{ display: 'flex', gap: '0.05em' }}>
+      <Title
+        order={1}
+        fw={900}
+        className="text-[40px] sm:text-[80px]"
+        style={{ display: 'flex', gap: '0.05em' }}
+      >
         {characters.map((char, index) => (
           <MotionSpan key={index} variants={charVariants}>
             {char}
@@ -51,8 +57,12 @@ export default function PageTitle({ title, subtitle }: PageTitleProps) {
       </Title>
 
       {subtitle && (
-        <MotionSpan variants={charVariants} style={{ paddingBottom: rem(8) }}>
-          <Text size="sm" c="dimmed">
+        <MotionSpan variants={charVariants} className="pb-[4px] sm:pb-[8px]">
+          <Text
+            size="xs"
+            c="dimmed"
+            className="sm:text-sm"
+          >
             {subtitle}
           </Text>
         </MotionSpan>
