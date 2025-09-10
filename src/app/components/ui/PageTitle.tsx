@@ -37,7 +37,6 @@ export default function PageTitle({ title, subtitle }: PageTitleProps) {
         alignItems: 'flex-end',
         gap: '0.5rem',
       }}
-      className="flex-nowrap justify-center"
       variants={containerVariants}
       initial="hidden"
       whileInView="visible"
