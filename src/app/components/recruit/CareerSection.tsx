@@ -29,7 +29,7 @@ export default function CareerSection() {
         <Paper shadow="md" radius="md" p="lg" withBorder>
           <Stack align="center" gap="md">
             <Group gap="xs">
-              <Title order={2} size="h1">
+              <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">
                 選べるキャリアの型
               </Title>
             </Group>

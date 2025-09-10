@@ -61,7 +61,7 @@ export default function MemberVoicesSection() {
       <Box component="section" py="lg" px="md">
         <Group justify="center" gap="xs" mb="xl">
           <FaComments size={28} />
-          <Title order={2} size="h1">リアルボイス：在籍メンバーの声</Title>
+          <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">リアルボイス：在籍メンバーの声</Title>
         </Group>
 
         <Swiper

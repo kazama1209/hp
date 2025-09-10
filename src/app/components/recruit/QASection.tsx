@@ -73,7 +73,7 @@ export default function QASection() {
             <Stack gap="lg">
               <Group justify="center" gap="xs">
                 <FaQuestionCircle size={28} />
-                <Title order={2} size="h1">よくある質問（FAQ）</Title>
+                <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">よくある質問（FAQ）</Title>
               </Group>
 
               <Accordion
