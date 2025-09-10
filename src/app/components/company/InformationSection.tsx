@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 
 const MotionDiv = motion.div;
 
-const companyInfo = [
+const items = [
   { label: '会社名', value: '株式会社Dot.A' },
   { label: '設立', value: '2018年6月8日' },
   { label: '資本金', value: '20,000,000 JPY' },
@@ -42,9 +42,9 @@ export default function InformationSection() {
 
           <Grid.Col span={{ base: 12, md: 8 }}>
             <Stack gap={0}>
-              {companyInfo.map((item, i) => (
+              {items.map((item, i) => (
                 <Box key={item.label}>
-                  <Box py="md">
+                  <Box py={ i === 0 ? '' : 'md' } pb={ i === 0 ? 'md' : '' }>
                     <Grid>
                       <Grid.Col span={{ base: 12, md: 4 }}>
                         <Text c="gray.6" fw={500}>
@@ -56,10 +56,10 @@ export default function InformationSection() {
                       </Grid.Col>
                     </Grid>
                   </Box>
-                  {i !== companyInfo.length - 1 && <Divider color="gray.3" />}
+                  {i !== items.length - 1 && <Divider color="gray.3" />}
                 </Box>
               ))}
-
+              <Divider color="gray.3" />
               <Box py="md">
                 <Grid>
                   <Grid.Col span={{ base: 12, md: 4 }}>
