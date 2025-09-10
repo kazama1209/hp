@@ -137,7 +137,6 @@ const NewsSection = ({ posts }: NewsSectionProps) => {
                   shadow="sm"
                   radius="md"
                   p={0}
-                  h="100%"
                 >
                   <Card.Section>
                     <Box pos="relative" h={250}>
