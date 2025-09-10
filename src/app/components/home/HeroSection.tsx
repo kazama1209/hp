@@ -6,7 +6,7 @@ import { FaVolumeUp, FaVolumeMute } from 'react-icons/fa';
 
 export default function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [volume, setVolume] = useState(0); // 初期は muted
+  const [volume, setVolume] = useState(0);
 
   useEffect(() => {
     if (videoRef.current) {
@@ -42,8 +42,8 @@ export default function HeroSection() {
           zIndex: -1,
         }}
       >
-        <source src="/videos/home/hero.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
+        <source src="/videos/home/hero-sp.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/home/hero-pc.mp4" type="video/mp4" media="(min-width: 768px)" />
       </video>
 
       {/* 音量コントロール */}
@@ -66,7 +66,7 @@ export default function HeroSection() {
             max={100}
             w={100}
             step={1}
-            styles={{ thumb: { display: 'none' } }} // ← スッキリさせるならこの行を追加してもOK
+            styles={{ thumb: { display: 'none' } }}
           />
         </Group>
       </Box>
