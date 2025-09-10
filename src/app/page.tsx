@@ -13,7 +13,6 @@ const POSTS_PER_PAGE = 3;
 export default async function Home() {
   const response = await fetchPosts(page, POSTS_PER_PAGE);
   const posts = response.contents as Post[];
-  console.log('Fetched posts:', posts);
 
   return (
     <main>
