@@ -8,7 +8,6 @@ import {
 import { motion } from 'framer-motion';
 import ParticlesBackground from '../components/ui/ParticlesBackground';
 import PageTitle from '../components/ui/PageTitle';
-import LineContactButton from '../components/ui/LineContactButton';
 import FormSection from '../components/contact/FormSection';
 
 const MotionDiv = motion.div;
@@ -33,16 +32,6 @@ export default function ContactPage() {
         </Stack>
 
         <FormSection />
-
-        <Stack align="center" mt="xl">
-          <MotionDiv
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: 'easeOut' }}
-          >
-            <LineContactButton />
-          </MotionDiv>
-        </Stack>
       </Container>
     </>
   );
