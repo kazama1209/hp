@@ -1,7 +1,7 @@
 'use client';
 
 import { ReactNode } from 'react';
-import { Box, Container, Group, Text, Title } from '@mantine/core';
+import { Box, Group, Text, Title } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { motion } from 'framer-motion';
 import { FaChartPie, FaBriefcase, FaUsers, FaLightbulb, FaFlag } from 'react-icons/fa';
@@ -107,7 +107,6 @@ export default function CareerStepSection() {
       viewport={{ once: true, amount: 0.2 }}
     >
       <Box component="section" py="xl" px="md">
-        <Container size="md">
           <Group justify="center" gap="xs" mb="xl">
             <FaChartPie size={28} />
             <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">
@@ -128,7 +127,6 @@ export default function CareerStepSection() {
               />
             ))}
           </Box>
-        </Container>
       </Box>
     </MotionDiv>
   );
