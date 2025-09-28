@@ -8,8 +8,8 @@ import {
   FaYenSign,
   FaRegCheckCircle,
   FaUserFriends,
-  FaPencilAlt,
-  FaSlack,
+  FaSchool,
+  FaChartPie,
   FaChartLine,
  } from 'react-icons/fa';
 
@@ -44,7 +44,7 @@ const facts = [
   {
     label: '在籍数',
     icon: FaUsers,
-    value: '70名'
+    value: '80名'
   },
   {
     label: '起業者輩出',
@@ -68,13 +68,13 @@ const facts = [
   },
   {
     label: '学生比率',
-    icon: FaPencilAlt,
-    value: '3~4年生:75％, 他25％',
+    icon: FaSchool,
+    value: '社会人30％ / 学生70％',
   },
   {
-    label: 'Slack導入企業',
-    icon: FaSlack,
-    value: '5社以上',
+    label: '離職率',
+    icon: FaChartPie,
+    value: '11%',
   },
   {
     label: '面談満足度',
