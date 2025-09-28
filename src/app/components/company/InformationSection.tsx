@@ -19,6 +19,7 @@ const items = [
   { label: '人材派遣許可番号', value: '004-180517131-4053' },
   { label: '職業紹介許可番号', value: '003-180525131-0021' },
   { label: 'お問い合わせ', value: 'koki.shibasaki@dota.business' },
+  { label: '電話番号', value: '03-5770-2250' },
 ];
 
 export default function InformationSection() {
@@ -59,30 +60,6 @@ export default function InformationSection() {
                   {i !== items.length - 1 && <Divider color="gray.3" />}
                 </Box>
               ))}
-              <Divider color="gray.3" />
-              <Box py="md">
-                <Grid>
-                  <Grid.Col span={{ base: 12, md: 4 }}>
-                    <Text c="gray.6" fw={500}>
-                      電話番号
-                    </Text>
-                  </Grid.Col>
-                  <Grid.Col span={{ base: 12, md: 8 }}>
-                    <Stack gap={4}>
-                      <Text>
-                        大阪本社
-                        <br />
-                        06–7709–2890
-                      </Text>
-                      <Text>
-                        東京支社
-                        <br />
-                        03–5770–2250（10:00 – 19:00）
-                      </Text>
-                    </Stack>
-                  </Grid.Col>
-                </Grid>
-              </Box>
             </Stack>
           </Grid.Col>
         </Grid>
