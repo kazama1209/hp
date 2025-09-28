@@ -81,7 +81,7 @@ export default function HeroSection() {
                 style={{
                   overflow: 'hidden',
                   borderRadius: 12,
-                  maxWidth: 320,
+                  maxWidth: '100%',
                 }}
               >
                 <Image src={image.src} alt={image.alt} width="100%" height="auto" fit="contain" />
