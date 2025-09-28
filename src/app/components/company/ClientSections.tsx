@@ -6,14 +6,14 @@ import { motion } from 'framer-motion';
 const MotionDiv = motion.div;
 
 const clients = [
-  { src: '/images/company/client1.png', alt: 'Client1' },
-  { src: '/images/company/client2.png', alt: 'Client2' },
-  { src: '/images/company/client3.png', alt: 'Client3' },
-  { src: '/images/company/client4.png', alt: 'Client4' },
-  { src: '/images/company/client5.png', alt: 'Client5' },
-  { src: '/images/company/client6.png', alt: 'Client6' },
-  { src: '/images/company/client7.png', alt: 'Client7' },
-  { src: '/images/company/client8.png', alt: 'Client8' },
+  { src: '/images/company/dmm.png', alt: 'dmm' },
+  { src: '/images/company/softbank.png', alt: 'softbank' },
+  { src: '/images/company/biglobe.png', alt: 'biglobe' },
+  { src: '/images/company/kansai-denryoku.png', alt: 'kansai-denryoku' },
+  { src: '/images/company/charion.png', alt: 'charion' },
+  { src: '/images/company/anca.png', alt: 'anca' },
+  { src: '/images/company/sumishin-sbi.png', alt: 'sumishin-sbi' },
+  { src: '/images/company/gmo-aozora.png', alt: 'gmo-aozora' },
 ];
 
 // アニメーション設定
