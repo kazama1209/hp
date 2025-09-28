@@ -12,7 +12,6 @@ const navLinks1 = [
   { href: '/service', label: 'Service' },
   { href: '/company', label: 'Company' },
   { href: '/business', label: 'Business' },
-  { href: '/murisapo', label: 'ムリサポ™︎' },
 ];
 
 const navLinks2 = [

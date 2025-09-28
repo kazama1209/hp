@@ -18,7 +18,6 @@ const links = [
   { href: '/service', label: 'Service' },
   { href: '/company', label: 'Company' },
   { href: '/business', label: 'Business' },
-  { href: '/murisapo', label: 'ムリサポ™︎' },
   { href: '/news', label: 'News' },
   { href: '/recruit', label: 'Recruit' },
   { href: '/contact', label: 'Contact' },
