@@ -23,7 +23,7 @@ export default function MainVisualSection() {
           >
             <Title
               order={2}
-              className="text-[28px] sm:text-[36px] md:text-[56px] lg:text-[72px] font-bold text-center md:text-left"
+              className="text-[28px] sm:text-[36px] md:text-[56px] lg:text-[66px] font-bold text-center md:text-left"
             >
               “働く”を、自分で決められるように。
             </Title>
