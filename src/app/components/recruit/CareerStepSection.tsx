@@ -12,8 +12,8 @@ type Step = { label: string; icon: ReactNode };
 const steps: Step[] = [
   { label: 'インターン', icon: <FaBriefcase size={32} color="#545454" /> },
   { label: '育成プログラム', icon: <FaUsers size={32} color="#545454" /> },
-  { label: '起業支援', icon: <FaLightbulb size={32} color="#545454" /> },
-  { label: '事業責任者就任', icon: <FaFlag size={32} color="#545454" /> },
+  { label: '事業責任者就任', icon: <FaLightbulb size={32} color="#545454" /> },
+  { label: '起業支援', icon: <FaFlag size={32} color="#545454" /> },
 ];
 
 /* ------------ 形状定数 ------------ */
