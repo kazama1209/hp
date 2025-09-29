@@ -27,7 +27,7 @@ export default function AddressSection() {
                 TOKYO
               </Title>
               <Text size="sm" c="gray.6">
-                東京都渋谷区神南1-19-11 パークウェースクエア2 4階
+                東京都新宿区西新宿3-9-7-318 フロンティア新宿タワーオフィス
               </Text>
             </Box>
           </Grid.Col>
