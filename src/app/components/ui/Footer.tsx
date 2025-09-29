@@ -1,12 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { FaTiktok, FaInstagram } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
-import {
-  Box,
-  Text,
-} from '@mantine/core';
+import { FaSquareXTwitter, FaTiktok, FaLine, FaInstagram } from 'react-icons/fa6';
+import { Box, Text } from '@mantine/core';
 
 const navLinks1 = [
   { href: '/service', label: 'Service' },
@@ -21,8 +17,9 @@ const navLinks2 = [
 ];
 
 const socialLinks = [
-  { href: 'https://twitter.com/', icon: FaXTwitter, label: 'X（旧Twitter）' },
+  { href: 'https://twitter.com/', icon: FaSquareXTwitter, label: 'X（旧Twitter）' },
   { href: 'https://www.tiktok.com/', icon: FaTiktok, label: 'TikTok' },
+  { href: 'https://line.me/', icon: FaLine, label: 'LINE' },
   { href: 'https://www.instagram.com/', icon: FaInstagram, label: 'Instagram' },
 ];
 
