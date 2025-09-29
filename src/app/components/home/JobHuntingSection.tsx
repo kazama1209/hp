@@ -32,7 +32,6 @@ export default function JobHuntingSection() {
   return (
     <Box
       component="section"
-      px="4rem"
       pt="4rem"
       pb="5rem"
       pos="relative"
