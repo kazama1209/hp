@@ -40,7 +40,7 @@ const members = [
   {
     id: 3,
     company: "CB",
-    name: "Ryota Murakami",
+    name: "Tomoya Hiraiwa",
     position: "タイ進出支援・現地事業開発",
     catchphrase: "「海外で挑戦する足場を」",
     imageSrc: "/images/business/member3.jpg",
