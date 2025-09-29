@@ -20,39 +20,36 @@ import "slick-carousel/slick/slick-theme.css";
 
 const MotionDiv = motion.div;
 
+
 const members = [
   {
     id: 1,
-    company: "Road.A",
-    name: "Atsuhiro Kobayashi",
-    position: "教育支援事業",
-    catchphrase: "「フリーターに選択肢を」",
-    imageSrc: "/images/business/member1.jpg",
+    company: "R.D",
+    name: "Yuta Kiyohara",
+    position: "SNS教育",
+    imageSrc: "/images/business/yuta-kiyohara.jpg",
   },
   {
     id: 2,
-    company: "Run Free",
-    name: "Kotaro Makita",
-    position: "育成✖️️表現支援",
-    catchphrase: "「やりたいを仕事に」",
-    imageSrc: "/images/business/member2.jpg",
-  },
-  {
-    id: 3,
     company: "CB",
     name: "Tomoya Hiraiwa",
     position: "タイ進出支援・現地事業開発",
-    catchphrase: "「海外で挑戦する足場を」",
-    imageSrc: "/images/business/member3.jpg",
+    imageSrc: "/images/business/tomoya-hiraiwa.jpg",
+  },
+  {
+    id: 3,
+    company: "Road.A",
+    name: "Atsuhiro Kobayashi",
+    position: "教育支援事業",
+    imageSrc: "/images/business/atsuhiro-kobayashi.jpg",
   },
   {
     id: 4,
-    company: "R.D",
-    name: "Yuuta Kiyohara",
-    position: "SNS教育",
-    catchphrase: "「当たり前からの脱却」",
-    imageSrc: "/images/business/member4.jpg",
-  }
+    company: "Run Free",
+    name: "Kotaro Makita",
+    position: "育成✖️️表現支援",
+    imageSrc: "/images/business/kotaro-makita.jpg",
+  },
 ];
 
 const MembersSection = () => {
@@ -126,9 +123,6 @@ const MembersSection = () => {
                 </Text>
                 <Text size="sm" ta="center">
                   {member.company}（{member.position}）
-                </Text>
-                <Text size="md" fw={700} c="gray.9" ta="center">
-                  {member.catchphrase}
                 </Text>
               </Stack>
             </Box>
