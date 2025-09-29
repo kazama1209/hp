@@ -6,43 +6,30 @@ import { motion } from 'framer-motion';
 const MotionDiv = motion.div;
 
 const clients = [
-  { src: '/images/company/dmm.png', alt: 'dmm' },
-  { src: '/images/company/softbank.png', alt: 'softbank' },
-  { src: '/images/company/biglobe.png', alt: 'biglobe' },
-  { src: '/images/company/kansai-denryoku.png', alt: 'kansai-denryoku' },
-  { src: '/images/company/charion.png', alt: 'charion' },
-  { src: '/images/company/anca.png', alt: 'anca' },
-  { src: '/images/company/sumishin-sbi.png', alt: 'sumishin-sbi' },
-  { src: '/images/company/gmo-aozora.png', alt: 'gmo-aozora' },
+  { src: '/images/company/dmm.png', alt: 'dmm', scale: 1.0 },
+  { src: '/images/company/softbank.png', alt: 'softbank', scale: 1.2 },
+  { src: '/images/company/biglobe.png', alt: 'biglobe', scale: 1.5 },
+  { src: '/images/company/kansai-denryoku.png', alt: 'kansai-denryoku', scale: 2.5 },
+  { src: '/images/company/charion.png', alt: 'charion', scale: 1.6 },
+  { src: '/images/company/anca.png', alt: 'anca', scale: 3.5 },
+  { src: '/images/company/sumishin-sbi.png', alt: 'sumishin-sbi', scale: 2.4 },
+  { src: '/images/company/gmo-aozora.png', alt: 'gmo-aozora', scale: 2.0 },
 ];
 
 // アニメーション設定
 const containerVariants = {
   hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.15,
-    },
-  },
+  visible: { transition: { staggerChildren: 0.15 } },
 };
 
 const itemVariants = {
-  hidden: {
-    opacity: 0,
-    scale: 0.8,
-    y: 30,
-    rotate: -5,
-  },
+  hidden: { opacity: 0, scale: 0.8, y: 30, rotate: -5 },
   visible: {
     opacity: 1,
     scale: 1,
     y: 0,
     rotate: 0,
-    transition: {
-      type: "spring" as const,
-      stiffness: 100,
-      damping: 10,
-    },
+    transition: { type: 'spring' as const, stiffness: 100, damping: 10 },
   },
 };
 
@@ -84,7 +71,15 @@ export default function ClientSection() {
                   height: 150,
                 }}
               >
-                <Image src={client.src} alt={client.alt} fit="contain" h={60} />
+                <Image
+                  src={client.src}
+                  alt={client.alt}
+                  fit="contain"
+                  h={60}
+                  style={{
+                    transform: `scale(${client.scale})`,
+                  }}
+                />
               </MotionDiv>
             ))}
           </SimpleGrid>
