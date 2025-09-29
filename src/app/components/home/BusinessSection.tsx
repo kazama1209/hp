@@ -63,7 +63,13 @@ const BusinessSection = () => {
   const isDesktop = useMediaQuery(`(min-width: ${theme.breakpoints.md})`);
 
   return (
-    <Box component="section" py="4rem" pos="relative" style={{ overflow: 'hidden' }}>
+    <Box
+      component="section"
+      pt="4rem"
+      pb="7rem"
+      pos="relative"
+      style={{ overflow: 'hidden' }}
+    >
       {/* 背景テキスト */}
       {isDesktop && (
         <Text

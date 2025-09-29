@@ -29,7 +29,14 @@ const NewsSection = ({ posts }: NewsSectionProps) => {
   const isDesktop = useMediaQuery(`(min-width: ${theme.breakpoints.md})`);
 
   return (
-    <Box component="section" p="4rem" pos="relative" bg="gray.0" style={{ overflow: 'hidden' }}>
+    <Box
+      component="section"
+      px="4rem"
+      pt="4rem"
+      pb="5rem"
+      pos="relative"
+      bg="gray.0"
+      style={{ overflow: 'hidden' }}>
       {/* 背景テキスト */}
       {isDesktop && (
         <MotionDiv

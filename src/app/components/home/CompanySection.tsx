@@ -24,7 +24,8 @@ const CompanySection = () => {
   return (
     <Box
       component="section"
-      py="4rem"
+      pt="4rem"
+      pb="7rem"
       pos="relative"
       style={{ overflow: 'hidden' }}
       bg="gray.0"

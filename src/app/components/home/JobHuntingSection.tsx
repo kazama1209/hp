@@ -32,7 +32,9 @@ export default function JobHuntingSection() {
   return (
     <Box
       component="section"
-      p="4rem"
+      px="4rem"
+      pt="4rem"
+      pb="5rem"
       pos="relative"
       style={{ overflow: "hidden" }}
     >
