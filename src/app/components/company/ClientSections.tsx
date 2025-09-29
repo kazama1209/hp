@@ -6,14 +6,14 @@ import { motion } from 'framer-motion';
 const MotionDiv = motion.div;
 
 const clients = [
-  { src: '/images/company/dmm.png', alt: 'dmm', scale: 1.0 },
-  { src: '/images/company/softbank.png', alt: 'softbank', scale: 1.2 },
-  { src: '/images/company/biglobe.png', alt: 'biglobe', scale: 1.5 },
-  { src: '/images/company/kansai-denryoku.png', alt: 'kansai-denryoku', scale: 2.5 },
-  { src: '/images/company/charion.png', alt: 'charion', scale: 1.6 },
-  { src: '/images/company/anca.png', alt: 'anca', scale: 3.5 },
-  { src: '/images/company/sumishin-sbi.png', alt: 'sumishin-sbi', scale: 2.4 },
-  { src: '/images/company/gmo-aozora.png', alt: 'gmo-aozora', scale: 2.0 },
+  { src: '/images/company/dmm.png', alt: 'dmm', h: 60 },
+  { src: '/images/company/softbank.png', alt: 'softbank', h: 70 },
+  { src: '/images/company/biglobe.png', alt: 'biglobe', h: 90 },
+  { src: '/images/company/kansai-denryoku.png', alt: 'kansai-denryoku', h: 120 },
+  { src: '/images/company/charion.png', alt: 'charion', h: 95 },
+  { src: '/images/company/anca.png', alt: 'anca', h: 200 },
+  { src: '/images/company/sumishin-sbi.png', alt: 'sumishin-sbi', h: 220 },
+  { src: '/images/company/gmo-aozora.png', alt: 'gmo-aozora', h: 120 },
 ];
 
 // アニメーション設定
@@ -75,10 +75,8 @@ export default function ClientSection() {
                   src={client.src}
                   alt={client.alt}
                   fit="contain"
-                  h={60}
-                  style={{
-                    transform: `scale(${client.scale})`,
-                  }}
+                  h={client.h}
+                  w="auto"
                 />
               </MotionDiv>
             ))}
