@@ -35,21 +35,21 @@ export default function CareerSection() {
 
           <Tabs defaultValue="intern" w="100%">
             <Tabs.List grow>
-              <Tabs.Tab value="intern">
-                <Group gap={2}>
-                  <FaUserGraduate size={isMobile ? 11 : 18} />
+              <Tabs.Tab value="intern" p="xs">
+                <Group gap={3}>
+                  <FaUserGraduate size={isMobile ? 12 : 18} />
                   <Text size={isMobile ? 'xs' : 'sm'}>インターン</Text>
                 </Group>
               </Tabs.Tab>
-              <Tabs.Tab value="fulltime">
-                <Group gap={2}>
-                  <FaBriefcase size={isMobile ? 11 : 18} />
+              <Tabs.Tab value="fulltime" p="xs">
+                <Group gap={3}>
+                  <FaBriefcase size={isMobile ? 12 : 18} />
                   <Text size={isMobile ? 'xs' : 'sm'}>正社員</Text>
                 </Group>
               </Tabs.Tab>
-              <Tabs.Tab value="parttime">
-                <Group gap={2}>
-                  <FaClock size={isMobile ? 11 : 18} />
+              <Tabs.Tab value="parttime" p="xs">
+                <Group gap={3}>
+                  <FaClock size={isMobile ? 12 : 18} />
                   <Text size={isMobile ? 'xs' : 'sm'}>パートタイム</Text>
                 </Group>
               </Tabs.Tab>
