@@ -35,7 +35,7 @@ export default function AddressSection() {
           <Grid.Col span={{ base: 12, md: 8 }}>
             <Box
               component="iframe"
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.3821913965685!2d139.68605427578822!3d35.692211472583665!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018f2d59d6ee517%3A0x1dbadf7952858094!2z44K744Oz44OI44Op44Or44OR44O844Kv44K_44Ov44O8IOODqeODu-ODiOOCpeODvOODq-aWsOWuvw!5e0!3m2!1sja!2sjp!4v1738496570604!5m2!1sja!2sjp"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3240.7005058132786!2d139.68775147578785!3d35.68437577258618!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6018f32d38f909a3%3A0x4045fea25220f66c!2z44OV44Ot44Oz44OG44Kj44Ki5paw5a6_44K_44Ov44O844Kq44OV44Kj44K5!5e0!3m2!1sja!2sjp!4v1759337219661!5m2!1sja!2sjp"
               allowFullScreen
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
