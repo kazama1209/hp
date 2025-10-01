@@ -30,7 +30,7 @@ const slides = [
     number: '2',
     title: '組織改革・社内コンサルティング事業',
     subtitle: '──経済圏を支える中小企業の“内側”に入り込み、経営者と共に育成・仕組み・戦略を再構築。',
-    image: '/images/home/org-consulting.png',
+    image: '/images/home/org-consulting.jpg',
   },
   {
     number: '3',
@@ -48,13 +48,13 @@ const slides = [
     number: '5',
     title: 'SNSマーケティング × 若手教育事業',
     subtitle: '──DM部隊やインスタ運用を通じた、Z世代向け実践型教育。SNSを“売れる場”だけでなく“学べる場”に。',
-    image: '/images/home/business.jpg',
+    image: '/images/home/sns-marketing.png',
   },
   {
     number: '6',
     title: 'D2C・事業開発支援事業（過去事例含む）',
     subtitle: '──シャンプー・電子シーシャなどD2C事業の開発＆譲渡実績。ブランド設計から収益化まで、事業づくりのリアルを共有。',
-    image: '/images/home/business.jpg',
+    image: '/images/home/d2c.png',
   },
 ];
 

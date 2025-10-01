@@ -4,7 +4,7 @@ import { FaComments } from 'react-icons/fa';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Pagination, Autoplay } from 'swiper/modules';
 import Image from 'next/image';
-import { Box, Group, Title, Text } from '@mantine/core';
+import { Box, Group, Card, Title, Text } from '@mantine/core';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
@@ -70,6 +70,7 @@ export default function MemberVoicesSection() {
           grabCursor={true}
           centeredSlides={true}
           slidesPerView="auto"
+          spaceBetween={10}
           autoplay={{
             delay: 3000,
             disableOnInteraction: false,
@@ -79,10 +80,14 @@ export default function MemberVoicesSection() {
             stretch: 0,
             depth: 150,
             modifier: 1,
-            slideShadows: true,
+            slideShadows: false,
           }}
           modules={[EffectCoverflow, Pagination, Autoplay]}
           className="mySwiper"
+          style={{
+            overflow: 'hidden',
+            padding: '1rem 0',
+          }}
         >
           {memberVoices.map((memberVoice, index) => (
             <SwiperSlide
@@ -90,31 +95,50 @@ export default function MemberVoicesSection() {
               style={{
                 width: '300px',
                 padding: '0.5rem',
-                background: '#1a1b1e',
-                borderRadius: '12px',
-                boxShadow: '0 4px 12px rgba(0,0,0,0.3)',
-                color: 'white',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
+                overflow: 'hidden', // ★個別スライドもはみ出し防止
+                borderRadius: '12px', // ★角丸を効かせるとさらに自然
               }}
             >
-              <Image
-                src={memberVoice.image}
-                alt={memberVoice.role}
-                width={280}
-                height={180}
-                style={{ objectFit: 'cover', borderRadius: '8px' }}
-              />
-              <Text size="sm" c="dimmed" mt="sm">
-                {memberVoice.role}
-              </Text>
-              <Text size="md" fw={500} ta="center" mt="0.3rem">
-                {memberVoice.message}
-              </Text>
+              <Card
+                shadow="sm"
+                radius="md"
+                withBorder
+                style={{
+                  backgroundColor: 'white',
+                  color: 'black',
+                  height: '100%',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  overflow: 'hidden', // ★カード自体でも切り落とし
+                }}
+              >
+                <Card.Section>
+                  <Image
+                    src={memberVoice.image}
+                    alt={memberVoice.role}
+                    width={300}
+                    height={360}
+                    style={{
+                      objectFit: 'cover',
+                      width: '100%',
+                      height: 360,
+                    }}
+                  />
+                </Card.Section>
+
+                <Box p="sm" style={{ flexGrow: 1 }}>
+                  <Text size="sm" c="dimmed" ta="center">
+                    {memberVoice.role}
+                  </Text>
+                  <Text size="md" fw={500} ta="center" mt="0.3rem">
+                    {memberVoice.message}
+                  </Text>
+                </Box>
+              </Card>
             </SwiperSlide>
           ))}
         </Swiper>
+
       </Box>
     </MotionDiv>
   );
