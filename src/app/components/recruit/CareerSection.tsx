@@ -9,12 +9,15 @@ import {
   Stack,
   Group,
 } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import { FaUserGraduate, FaBriefcase, FaClock } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
 const MotionDiv = motion.div;
 
 export default function CareerSection() {
+  const isMobile = useMediaQuery('(max-width: 640px)');
+
   return (
     <MotionDiv
       initial={{ opacity: 0, y: 50 }}
@@ -34,20 +37,20 @@ export default function CareerSection() {
             <Tabs.List grow>
               <Tabs.Tab value="intern">
                 <Group gap={6}>
-                  <FaUserGraduate size={16} />
-                  インターン
+                  <FaUserGraduate size={isMobile ? 12 : 18} />
+                  <Text size={isMobile ? 'xs' : 'sm'}>インターン</Text>
                 </Group>
               </Tabs.Tab>
               <Tabs.Tab value="fulltime">
                 <Group gap={6}>
-                  <FaBriefcase size={16} />
-                  正社員
+                  <FaBriefcase size={isMobile ? 12 : 18} />
+                  <Text size={isMobile ? 'xs' : 'sm'}>正社員</Text>
                 </Group>
               </Tabs.Tab>
               <Tabs.Tab value="parttime">
                 <Group gap={6}>
-                  <FaClock size={16} />
-                  パートタイム
+                  <FaClock size={isMobile ? 12 : 18} />
+                  <Text size={isMobile ? 'xs' : 'sm'}>パートタイム</Text>
                 </Group>
               </Tabs.Tab>
             </Tabs.List>

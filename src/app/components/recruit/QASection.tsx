@@ -1,6 +1,7 @@
 'use client';
 
-import { Accordion, Box, Card, Group, Stack, Title, Text } from '@mantine/core';
+import { Accordion, Box, Group, Stack, Title, Text } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import { FaQuestionCircle } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
@@ -60,6 +61,8 @@ const qaList = [
 ];
 
 export default function QASection() {
+  const isMobile = useMediaQuery('(max-width: 640px)');
+
   return (
     <MotionDiv
       initial={{ opacity: 0, y: 50 }}
@@ -68,31 +71,29 @@ export default function QASection() {
       viewport={{ once: true, amount: 0.2 }}
     >
       <Box component="section" py="xl" px="md">
-        <Card padding="xl" radius="md" withBorder shadow="sm">
-          <Stack gap="lg">
-            <Group justify="center" gap="xs">
-              <FaQuestionCircle size={28} />
-              <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">よくある質問（FAQ）</Title>
-            </Group>
+        <Stack gap="lg">
+          <Group justify="center" gap="xs">
+            {!isMobile && <FaQuestionCircle size={28} />}
+            <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">よくある質問（FAQ）</Title>
+          </Group>
 
-            <Accordion
-              transitionDuration={200}
-              chevronPosition="right"
-              variant="contained"
-            >
-              {qaList.map((qa, index) => (
-                <Accordion.Item value={`qa-${index}`} key={index}>
-                  <Accordion.Control>{qa.question}</Accordion.Control>
-                  <Accordion.Panel>
-                    <Text style={{ whiteSpace: 'pre-line' }}>
-                      {qa.answer}
-                    </Text>
-                  </Accordion.Panel>
-                </Accordion.Item>
-              ))}
-            </Accordion>
-          </Stack>
-        </Card>
+          <Accordion
+            transitionDuration={200}
+            chevronPosition="right"
+            variant="contained"
+          >
+            {qaList.map((qa, index) => (
+              <Accordion.Item value={`qa-${index}`} key={index}>
+                <Accordion.Control>{qa.question}</Accordion.Control>
+                <Accordion.Panel>
+                  <Text style={{ whiteSpace: 'pre-line' }}>
+                    {qa.answer}
+                  </Text>
+                </Accordion.Panel>
+              </Accordion.Item>
+            ))}
+          </Accordion>
+        </Stack>
       </Box>
     </MotionDiv>
   );

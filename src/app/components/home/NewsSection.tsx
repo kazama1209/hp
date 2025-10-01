@@ -31,7 +31,7 @@ const NewsSection = ({ posts }: NewsSectionProps) => {
   return (
     <Box
       component="section"
-      px="4rem"
+      px={isDesktop ? '4rem' : '2rem'}
       pt="4rem"
       pb="5rem"
       pos="relative"

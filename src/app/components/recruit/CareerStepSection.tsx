@@ -108,7 +108,7 @@ export default function CareerStepSection() {
     >
       <Box component="section" py="xl" px="md">
           <Group justify="center" gap="xs" mb="xl">
-            <FaChartPie size={28} />
+            {!isMobile && <FaChartPie size={28} />}
             <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">
               キャリアステップ図解：育成の見える化
             </Title>

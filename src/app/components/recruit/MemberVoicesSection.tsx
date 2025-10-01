@@ -5,6 +5,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Pagination, Autoplay } from 'swiper/modules';
 import Image from 'next/image';
 import { Box, Group, Card, Title, Text } from '@mantine/core';
+import { useMediaQuery } from '@mantine/hooks';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
@@ -51,6 +52,8 @@ const memberVoices = [
 ];
 
 export default function MemberVoicesSection() {
+  const isMobile = useMediaQuery('(max-width: 640px)');
+
   return (
     <MotionDiv
       initial={{ opacity: 0, y: 50 }}
@@ -59,8 +62,8 @@ export default function MemberVoicesSection() {
       viewport={{ once: true, amount: 0.2 }}
     >
       <Box component="section" py="lg" px="md">
-        <Group justify="center" gap="xs" mb="xl">
-          <FaComments size={28} />
+        <Group justify="center" gap="xs" mb="xs">
+          {!isMobile && <FaComments size={28} />}
           <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">リアルボイス：在籍メンバーの声</Title>
         </Group>
 
