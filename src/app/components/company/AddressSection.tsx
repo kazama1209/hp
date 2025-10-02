@@ -24,9 +24,10 @@ export default function AddressSection() {
           <Grid.Col span={{ base: 12, md: 4 }}>
             <Box>
               <Title order={2} size="h1" c="black" mb="xs">
-                TOKYO
+                ACCSESS
               </Title>
-              <Text size="sm" c="gray.6">
+              <Text c="dimmed" mb={8}>アクセス</Text>
+              <Text size="xs">
                 東京都新宿区西新宿3-9-7-318 フロンティア新宿タワーオフィス
               </Text>
             </Box>
