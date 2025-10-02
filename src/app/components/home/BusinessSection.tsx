@@ -95,7 +95,7 @@ const BusinessSection = () => {
         <Group align="start" justify="space-between" wrap="wrap" gap="xl" px="md">
           {/* Motion テキストエリア */}
           <MotionDiv
-            style={{ width: isDesktop ? '45%' : '100%', textAlign: isDesktop ? 'center' : 'center' }}
+            style={{ width: isDesktop ? '45%' : '100%', textAlign: 'center' }}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -117,28 +117,31 @@ const BusinessSection = () => {
               <Text fz={{ base: 14, md: 16 }} lh="1.6">
                 就活・採用・教育・キャリア── 若者の“最初の一歩”に、仕組みと仲間で寄り添う。それが Dot.A の支援型プラットフォームです。
               </Text>
-              <Box>
-                <Text
-                  component={Link}
-                  href="/business"
-                  fw="bold"
-                  fz="lg"
-                  c="black"
-                  className="group no-underline focus:outline-none"
-                  style={{
-                    position: 'relative',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.5rem',
-                    textDecoration: 'none',
-                  }}
-                >
-                  <span className="relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-black after:transition-all after:duration-300 group-hover:after:w-full">
-                    View More
-                  </span>
-                  <IoIosArrowForward className="text-lg" />
-                </Text>
-              </Box>
+
+              {isDesktop && (
+                <Box>
+                  <Text
+                    component={Link}
+                    href="/business"
+                    fw="bold"
+                    fz="lg"
+                    c="black"
+                    className="group no-underline focus:outline-none"
+                    style={{
+                      position: 'relative',
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '0.5rem',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <span className="relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-black after:transition-all after:duration-300 group-hover:after:w-full">
+                      View More
+                    </span>
+                    <IoIosArrowForward className="text-lg" />
+                  </Text>
+                </Box>
+              )}
             </Stack>
           </MotionDiv>
 
@@ -177,6 +180,31 @@ const BusinessSection = () => {
                 ))}
               </Stack>
             </ScrollArea>
+
+            {!isDesktop && (
+              <Box mt="md" ta="center">
+                <Text
+                  component={Link}
+                  href="/business"
+                  fw="bold"
+                  fz="lg"
+                  c="black"
+                  className="group no-underline focus:outline-none"
+                  style={{
+                    position: 'relative',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.5rem',
+                    textDecoration: 'none',
+                  }}
+                >
+                  <span className="relative after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-black after:transition-all after:duration-300 group-hover:after:w-full">
+                    View More
+                  </span>
+                  <IoIosArrowForward className="text-lg" />
+                </Text>
+              </Box>
+            )}
           </MotionDiv>
         </Group>
       </Container>
