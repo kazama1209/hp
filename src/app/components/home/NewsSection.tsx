@@ -127,14 +127,14 @@ const NewsSection = ({ posts }: NewsSectionProps) => {
       </Grid>
 
       {/* Mobile Slider View */}
-      <Box display={{ base: 'block', md: 'none' }} mb="lg">
+      <Box display={{ base: 'block', md: 'none' }}>
         <MotionDiv
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <Carousel withIndicators slideSize="100%" height={400} slideGap="md">
+          <Carousel slideSize="100%" slideGap="md">
             {posts.map((post) => (
               <Carousel.Slide key={post.id}>
                 <Card
@@ -177,7 +177,7 @@ const NewsSection = ({ posts }: NewsSectionProps) => {
         viewport={{ once: true }}
         transition={{ duration: 0.4, delay: 0.2 }}
       >
-        <Box ta="center">
+        <Box ta="center" mt="xl">
           <Text
             component={Link}
             href="/news"

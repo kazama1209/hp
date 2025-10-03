@@ -149,7 +149,7 @@ export default function JobHuntingSection() {
         viewport={{ once: true }}
         transition={{ duration: 0.4, delay: 0.2 }}
       >
-        <Box mt="sm" ta="center">
+        <Box mt="xl" ta="center">
           <Text
             component={Link}
             href="/recruit"

@@ -128,7 +128,7 @@ const CompanySection = () => {
                 自分の “Want” を選び取れる時代にこそ、仲間と仕組みで未来を創る必要がある。Dot.A は、自立・共創・拡張をテーマに若者たちの選択を支えるプラットフォームであり続けます。
               </Text>
 
-              <Box>
+              <Box mt="lg">
                 <Text
                   component={Link}
                   href="/company"
