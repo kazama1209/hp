@@ -155,7 +155,7 @@ const BusinessSection = () => {
           >
             <ScrollArea h={600} type="always" scrollbarSize={8} px="xs">
               <Stack gap="xl">
-                {slides.map((slide) => (
+                {slides.map((slide, index) => (
                   <Box key={slide.number}>
                     <Group align="flex-end" gap="md" mb="md">
                       <Group gap="xs" align="flex-end">
@@ -175,7 +175,7 @@ const BusinessSection = () => {
                       <Image src={slide.image} alt={slide.title} fill className="object-cover" />
                     </Box>
 
-                    <Divider my="lg" />
+                    {index < slides.length - 1 && <Divider my="lg" />}
                   </Box>
                 ))}
               </Stack>
