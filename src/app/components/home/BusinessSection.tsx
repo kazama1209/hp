@@ -182,7 +182,7 @@ const BusinessSection = () => {
             </ScrollArea>
 
             {!isDesktop && (
-              <Box mt="lg" ta="center">
+              <Box mt="xl" ta="center">
                 <Text
                   component={Link}
                   href="/business"
