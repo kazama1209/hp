@@ -75,7 +75,7 @@ export default function ContactBanner() {
               />
             </Anchor>
             <Anchor
-              href="https://instagram.com/your_instagram_account"
+              href="https://www.instagram.com/_dot.a_?igsh=dGpqOWxkeTlzaHI3"
               target="_blank"
               rel="noopener noreferrer"
             >
