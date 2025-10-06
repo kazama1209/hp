@@ -29,9 +29,10 @@ export const Toast = ({ message, type = 'success', duration = 3000 }: ToastProps
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -10 }}
           transition={{ duration: 0.25 }}
-          className={`fixed top-2 right-2 left-2 z-[9999] px-4 py-3 rounded-md text-white shadow-lg ${
-            type === 'success' ? 'bg-green-500' : 'bg-red-500'
-          }`}
+          className={`fixed top-4 left-4 right-4 mx-auto z-[9999] w-fit max-w-[90%] 
+            px-6 py-3 rounded-md text-white shadow-lg text-center
+            ${type === 'success' ? 'bg-green-500' : 'bg-red-500'}
+          `}
         >
           {message}
         </motion.div>
