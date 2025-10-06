@@ -1,9 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import {
   Box,
   Button,
-  Checkbox,
   Group,
   Stack,
   TextInput,
@@ -12,14 +12,21 @@ import {
 import { useForm } from '@mantine/form';
 import { motion } from 'framer-motion';
 import { PERSIAN_PINK } from '../../constants/colors';
+import { ContactFormValues } from '@/app/shared/types/contact';
 
 const MotionDiv = motion.div;
 
-export default function FormSection() {
+type FormSectionProps = {
+  onSubmit: (values: ContactFormValues) => Promise<void>;
+};
+
+export default function FormSection({ onSubmit }: FormSectionProps) {
+  const [isLoading, setIsLoading] = useState(false);
+
   const form = useForm({
     initialValues: {
       name: '',
-      furigana: '',
+      nameKana: '',
       company: '',
       phone: '',
       email: '',
@@ -29,11 +36,10 @@ export default function FormSection() {
 
     validate: {
       name: (value) => (value ? null : '必須項目です'),
-      furigana: (value) => (value ? null : '必須項目です'),
+      nameKana: (value) => (value ? null : '必須項目です'),
       phone: (value) => (value ? null : '必須項目です'),
       email: (value) => (/^\S+@\S+$/.test(value) ? null : 'メールアドレスが不正です'),
       message: (value) => (value ? null : '必須項目です'),
-      agreed: (value) => (value ? null : 'プライバシーポリシーに同意してください'),
     },
   });
 
@@ -45,7 +51,16 @@ export default function FormSection() {
     >
       <Box
         component="form"
-        onSubmit={form.onSubmit(() => alert('送信処理へ'))}
+        onSubmit={form.onSubmit(async (values) => {
+          if (!window.confirm('入力した内容で送信します。よろしいですか？')) return;
+          try {
+            setIsLoading(true);
+            await onSubmit(values);
+            form.reset();
+          } finally {
+            setIsLoading(false);
+          }
+        })}
         mt="xl"
         p="xl"
         bg="white"
@@ -56,7 +71,7 @@ export default function FormSection() {
       >
         <Stack>
           <TextInput label="お名前" withAsterisk {...form.getInputProps('name')} />
-          <TextInput label="フリガナ" withAsterisk {...form.getInputProps('furigana')} />
+          <TextInput label="フリガナ" withAsterisk {...form.getInputProps('nameKana')} />
           <TextInput label="法人名" {...form.getInputProps('company')} />
           <TextInput label="電話番号" withAsterisk {...form.getInputProps('phone')} />
           <TextInput label="メールアドレス" withAsterisk {...form.getInputProps('email')} />
@@ -66,10 +81,6 @@ export default function FormSection() {
             withAsterisk
             {...form.getInputProps('message')}
           />
-          <Checkbox
-            label="プライバシーポリシーに同意する"
-            {...form.getInputProps('agreed', { type: 'checkbox' })}
-          />
           <Group justify="center" mt="md">
             <Button
               type="submit"
@@ -77,6 +88,7 @@ export default function FormSection() {
               size="md"
               px="lg"
               style={{ backgroundColor: PERSIAN_PINK }}
+              loading={isLoading}
             >
               送信する
             </Button>
