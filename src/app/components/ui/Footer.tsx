@@ -20,7 +20,7 @@ const socialLinks = [
   { href: 'https://twitter.com/', icon: FaSquareXTwitter, label: 'X（旧Twitter）' },
   { href: 'https://www.tiktok.com/', icon: FaTiktok, label: 'TikTok' },
   { href: 'https://line.me/', icon: FaLine, label: 'LINE' },
-  { href: 'https://www.instagram.com/', icon: FaInstagram, label: 'Instagram' },
+  { href: 'https://www.instagram.com/_dot.a_?igsh=dGpqOWxkeTlzaHI3', icon: FaInstagram, label: 'Instagram' },
 ];
 
 export default function Footer() {
@@ -29,7 +29,7 @@ export default function Footer() {
       <div className="flex flex-col items-center text-center gap-8 sm:flex-row sm:items-start sm:justify-between sm:text-left">
         <div className="flex flex-col items-center text-center gap-2 sm:items-start sm:text-left">
           <Text size="sm" c="gray.3">
-            株式会社Dot.A
+            株式会社 Dot.A
             <br />
             〒160-0023 東京都新宿区西新宿3-9-7-318
             <br />

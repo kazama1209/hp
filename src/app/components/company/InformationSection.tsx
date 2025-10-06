@@ -6,7 +6,7 @@ import { motion } from 'framer-motion';
 const MotionDiv = motion.div;
 
 const items = [
-  { label: '会社名', value: '株式会社Dot.A' },
+  { label: '会社名', value: '株式会社 Dot.A' },
   { label: '設立', value: '2018年6月8日' },
   { label: '資本金', value: '20,000,000 JPY' },
   { label: '代表者', value: '代表取締役社長CEO 柴崎 航貴' },
