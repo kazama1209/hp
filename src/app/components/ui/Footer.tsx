@@ -17,10 +17,10 @@ const navLinks2 = [
 ];
 
 const socialLinks = [
-  { href: 'https://twitter.com/', icon: FaSquareXTwitter, label: 'X（旧Twitter）' },
-  { href: 'https://www.tiktok.com/', icon: FaTiktok, label: 'TikTok' },
-  { href: 'https://line.me/', icon: FaLine, label: 'LINE' },
-  { href: 'https://www.instagram.com/_dot.a_?igsh=dGpqOWxkeTlzaHI3', icon: FaInstagram, label: 'Instagram' },
+  { href: 'https://x.com/intern_dota', icon: FaSquareXTwitter, label: 'X（旧Twitter）' },
+  { href: 'https://www.tiktok.com/@info_dot.a', icon: FaTiktok, label: 'TikTok' },
+  { href: 'https://line.me/R/ti/p/@340xpphw', icon: FaLine, label: 'LINE' },
+  { href: 'https://www.instagram.com/_dot.a_', icon: FaInstagram, label: 'Instagram' },
 ];
 
 export default function Footer() {

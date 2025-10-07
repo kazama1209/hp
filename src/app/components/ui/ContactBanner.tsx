@@ -63,7 +63,7 @@ export default function ContactBanner() {
           </Text>
           <Group justify="center" gap="sm">
             <Anchor
-              href="https://line.me/your_line_account"
+              href="https://line.me/R/ti/p/@340xpphw"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -75,7 +75,7 @@ export default function ContactBanner() {
               />
             </Anchor>
             <Anchor
-              href="https://www.instagram.com/_dot.a_?igsh=dGpqOWxkeTlzaHI3"
+              href="https://www.instagram.com/_dot.a_"
               target="_blank"
               rel="noopener noreferrer"
             >
