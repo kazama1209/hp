@@ -16,38 +16,38 @@ const MotionDiv = motion.div;
 const memberVoices = [
   {
     image: '/images/recruit/member1.jpg',
-    role: 'インターン生の声（実名）',
-    message: '営業やったら自分の変化に気づけた',
+    role: 'S.S（23年卒）',
+    message: '「フリーターの頃より、今は毎日がちょっと楽しい。挑戦するのも悪くないと思えるようになった。」',
   },
   {
     image: '/images/recruit/member2.jpg',
-    role: '起業者の声（子会社代表）',
-    message: '1人で挑む怖さより、支えてくれる環境があった',
+    role: 'H.W（経済学部2年）',
+    message: '「営業も、マーケも。どんな形でも挑戦できる場所がここにある。」',
   },
   {
     image: '/images/recruit/member3.jpg',
-    role: '正社員の声',
-    message: '挑戦が日常にある。決裁スピードも早い',
+    role: 'N.K（理工学部3年）',
+    message: '「“理系だから院に進む”と決めつけていた自分に、選択肢と経験の広さを教えてくれた。」',
   },
   {
     image: '/images/recruit/member4.jpg',
-    role: '新卒の声',
-    message: '自分の成長を実感できる環境がここにある',
+    role: 'S.K(教育学部2年）',
+    message: '「人の成長に関わりたい。その気持ちは変わらない。インターンで学んでる経験が、将来にもつながっている。」',
   },
   {
     image: '/images/recruit/member5.jpg',
-    role: '中途社員の声',
-    message: '前職では得られなかった裁量とスピード感がある',
+    role: 'M.A（2部国際学部3年）',
+    message: '「“夜間”という言葉に負い目を感じていた。でも、自分がどう動くかで道は変わる。」',
   },
   {
     image: '/images/recruit/member6.jpg',
-    role: 'エンジニアの声',
-    message: '技術的な挑戦を歓迎してくれる文化が魅力です',
+    role: 'R.T（経済学部3年）',
+    message: '「誰にも負けない圧倒的なガクチカ。」',
   },
   {
     image: '/images/recruit/member7.jpg',
-    role: 'マネージャーの声',
-    message: 'メンバーの成長が組織の成長につながる実感がある',
+    role: 'R.O（経営学部3年）',
+    message: '「女性が自分らしく挑戦できる。学歴や肩書きよりも、姿勢を見てくれる場所。」',
   },
 ];
 
