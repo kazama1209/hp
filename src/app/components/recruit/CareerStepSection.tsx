@@ -57,10 +57,10 @@ function StepCard({
       className="relative shadow-[0_6px_24px_rgba(0,0,0,0.08)] ring-1 ring-[#ececec] bg-blue-100"
       style={{
         clipPath: clip,
-        width: isMobile ? '50%' : '100%',
-        maxWidth: isMobile ? 280 : 'none',
+        width: '100%',
+        maxWidth: isMobile ? 200 : 'none',
         margin: isMobile ? '0 auto' : undefined,
-        height: isMobile ? 140 : 150,
+        height: isMobile ? 200 : 150,
       }}
     >
       <Box className="h-full flex flex-col items-center justify-center">
@@ -85,7 +85,7 @@ function StepCard({
         >
           <Text
             fw={800}
-            className="tracking-wide text-[10px] sm:text-[14px]"
+            className="tracking-wide text-[14px]"
             style={{ color: 'var(--mantine-color-blue-7)' }}
           >
             {label}
