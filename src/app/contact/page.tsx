@@ -27,7 +27,7 @@ export default function ContactPage() {
     <>
       <ParticlesBackground />
       {ToastContainer}
-      <Container pos="relative" size="sm" py="xl">
+      <Container pos="relative" size="sm" py="xl" mb="xl">
         <Stack gap="xs" align="center">
           <PageTitle title="Contact" subtitle="お問い合わせ" />
           <MotionDiv
