@@ -1,15 +1,16 @@
 'use client';
 
+import { useEffect, useState, useRef } from 'react';
 import { FaComments } from 'react-icons/fa';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { EffectCoverflow, Pagination, Autoplay } from 'swiper/modules';
 import Image from 'next/image';
 import { Box, Group, Card, Title, Text } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
+import { motion } from 'framer-motion';
 import 'swiper/css';
 import 'swiper/css/effect-coverflow';
 import 'swiper/css/pagination';
-import { motion } from 'framer-motion';
 
 const MotionDiv = motion.div;
 
@@ -17,7 +18,8 @@ const memberVoices = [
   {
     image: '/images/recruit/member1.jpg',
     role: 'S.S（23年卒）',
-    message: '「フリーターの頃より、今は毎日がちょっと楽しい。挑戦するのも悪くないと思えるようになった。」',
+    message:
+      '「フリーターの頃より、今は毎日がちょっと楽しい。挑戦するのも悪くないと思えるようになった。」',
   },
   {
     image: '/images/recruit/member2.jpg',
@@ -27,12 +29,14 @@ const memberVoices = [
   {
     image: '/images/recruit/member3.jpg',
     role: 'N.K（理工学部3年）',
-    message: '「“理系だから院に進む”と決めつけていた自分に、選択肢と経験の広さを教えてくれた。」',
+    message:
+      '「“理系だから院に進む”と決めつけていた自分に、選択肢と経験の広さを教えてくれた。」',
   },
   {
     image: '/images/recruit/member4.jpg',
     role: 'S.K(教育学部2年）',
-    message: '「人の成長に関わりたい。その気持ちは変わらない。インターンで学んでる経験が、将来にもつながっている。」',
+    message:
+      '「人の成長に関わりたい。その気持ちは変わらない。インターンで学んでる経験が、将来にもつながっている。」',
   },
   {
     image: '/images/recruit/member5.jpg',
@@ -47,12 +51,23 @@ const memberVoices = [
   {
     image: '/images/recruit/member7.jpg',
     role: 'R.O（経営学部3年）',
-    message: '「女性が自分らしく挑戦できる。学歴や肩書きよりも、姿勢を見てくれる場所。」',
+    message:
+      '「女性が自分らしく挑戦できる。学歴や肩書きよりも、姿勢を見てくれる場所。」',
   },
 ];
 
 export default function MemberVoicesSection() {
   const isMobile = useMediaQuery('(max-width: 640px)');
+  const [maxHeight, setMaxHeight] = useState<number>(0);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  useEffect(() => {
+    const heights = cardRefs.current
+      .map((el) => el?.offsetHeight ?? 0)
+      .filter((h) => h > 0);
+    const max = Math.max(...heights);
+    if (max > 0) setMaxHeight(max);
+  }, []);
 
   return (
     <MotionDiv
@@ -64,14 +79,16 @@ export default function MemberVoicesSection() {
       <Box component="section" py="lg" px="md">
         <Group justify="center" gap="xs" mb="xs">
           {!isMobile && <FaComments size={28} />}
-          <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">リアルボイス：在籍メンバーの声</Title>
+          <Title order={2} size="h1" className="text-[24px] sm:text-[36px]">
+            リアルボイス：在籍メンバーの声
+          </Title>
         </Group>
 
         <Swiper
-          loop={true}
+          loop
           effect="coverflow"
-          grabCursor={true}
-          centeredSlides={true}
+          grabCursor
+          centeredSlides
           slidesPerView="auto"
           spaceBetween={10}
           autoplay={{
@@ -98,21 +115,24 @@ export default function MemberVoicesSection() {
               style={{
                 width: '300px',
                 padding: '0.5rem',
-                overflow: 'hidden', // ★個別スライドもはみ出し防止
-                borderRadius: '12px', // ★角丸を効かせるとさらに自然
+                overflow: 'hidden',
+                borderRadius: '12px',
               }}
             >
               <Card
+                ref={(el) => {
+                  cardRefs.current[index] = el;
+                }}
                 shadow="sm"
                 radius="md"
                 withBorder
                 style={{
                   backgroundColor: 'white',
                   color: 'black',
-                  height: '100%',
+                  height: maxHeight ? `${maxHeight}px` : 'auto',
                   display: 'flex',
                   flexDirection: 'column',
-                  overflow: 'hidden', // ★カード自体でも切り落とし
+                  overflow: 'hidden',
                 }}
               >
                 <Card.Section>
@@ -141,7 +161,6 @@ export default function MemberVoicesSection() {
             </SwiperSlide>
           ))}
         </Swiper>
-
       </Box>
     </MotionDiv>
   );
