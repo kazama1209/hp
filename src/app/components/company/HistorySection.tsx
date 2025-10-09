@@ -38,7 +38,7 @@ const DOT_FILL_HIGHLIGHT = '#15346B';
 const TITLE_COLOR = '#0B162B';
 
 export default function HistorySection() {
-  const isMobile = useMediaQuery('(max-width: 768px)');
+  const isMobile = useMediaQuery('(max-width: 640px)');
   const containerRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(1200);
 

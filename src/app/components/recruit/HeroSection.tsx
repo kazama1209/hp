@@ -13,7 +13,7 @@ const images = [
 ];
 
 export default function HeroSection() {
-  const isMobile = useMediaQuery('(max-width: 768px)');
+  const isMobile = useMediaQuery('(max-width: 640px)');
 
   return (
     <Box component="section" mt="xl" px="md">
