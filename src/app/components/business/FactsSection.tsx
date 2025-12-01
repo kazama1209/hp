@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 import {
   FaUsers,
   FaRocket,
-  FaYenSign,
+  FaHandshake,
   FaRegCheckCircle,
   FaUserFriends,
   FaSchool,
@@ -52,8 +52,8 @@ const facts = [
     value: '4社',
   },
   {
-    label: '最高個人委託費',
-    icon: FaYenSign,
+    label: '紹介経由入社率',
+    icon: FaHandshake,
     value: '月/100万円越',
   },
   {
