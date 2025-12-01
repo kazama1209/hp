@@ -54,7 +54,7 @@ const facts = [
   {
     label: '紹介経由入社率',
     icon: FaHandshake,
-    value: '月/100万円越',
+    value: '42%',
   },
   {
     label: '内定率',
