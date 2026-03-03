@@ -19,7 +19,6 @@ const items = [
   { label: '人材派遣許可番号', value: '004-180517131-4053' },
   { label: '職業紹介許可番号', value: '003-180525131-0021' },
   { label: 'お問い合わせ', value: 'koki.shibasaki@dota.business' },
-  { label: '電話番号', value: '03-5770-2250' },
 ];
 
 export default function InformationSection() {
