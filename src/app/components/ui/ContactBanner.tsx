@@ -120,7 +120,7 @@ export default function ContactBanner() {
                 />
               </Anchor>
               <Anchor
-                href="https://www.instagram.com/_dot.a_"
+                href="https://www.instagram.com/__dot.a__?igsh=MThyeWVud2UycGd2Mg%3D%3D&utm_source=qr"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -233,7 +233,7 @@ export default function ContactBanner() {
                   />
                 </Anchor>
                 <Anchor
-                  href="https://www.instagram.com/_dot.a_"
+                  href="https://www.instagram.com/__dot.a__?igsh=MThyeWVud2UycGd2Mg%3D%3D&utm_source=qr"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

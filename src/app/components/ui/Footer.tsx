@@ -18,7 +18,7 @@ const navLinks2 = [
 
 const socialLinks = [
   { href: 'https://line.me/R/ti/p/@340xpphw', icon: FaLine, label: 'LINE' },
-  { href: 'https://www.instagram.com/_dot.a_', icon: FaInstagram, label: 'Instagram' },
+  { href: 'https://www.instagram.com/__dot.a__?igsh=MThyeWVud2UycGd2Mg%3D%3D&utm_source=qr', icon: FaInstagram, label: 'Instagram' },
   { href: 'https://www.tiktok.com/@info_dot.a', icon: FaTiktok, label: 'TikTok' },
   { href: 'https://x.com/intern_dota', icon: FaSquareXTwitter, label: 'X（旧Twitter）' },
 ];
